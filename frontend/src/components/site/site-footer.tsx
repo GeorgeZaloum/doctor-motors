@@ -102,12 +102,12 @@ export async function SiteFooter() {
         </div>
       </div>
 
+      {/* Decoration, not text: the name is drawn by CSS (::before), so it is not read out or checked as content. */}
       <p
         aria-hidden
-        className="pointer-events-none select-none whitespace-nowrap px-5 text-center font-display text-[clamp(3rem,13vw,11rem)] font-bold leading-none text-foreground/[0.05]"
-      >
-        {meta("appName")}
-      </p>
+        data-text={meta("appName")}
+        className="pointer-events-none select-none whitespace-nowrap px-5 text-center font-display text-[clamp(3rem,13vw,11rem)] font-bold leading-none text-foreground/[0.05] before:content-[attr(data-text)]"
+      />
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 text-sm text-muted-foreground sm:flex-row sm:px-8">

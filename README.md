@@ -3,7 +3,9 @@
 Car sales, purchase and rental platform for **Doctor Motors (دكتور موتورز)** - one company, many identical
 branches. Arabic and English.
 
-This repository holds the **backend** (Django modular monolith). The web app comes in a later phase.
+![Doctor Motors home page](docs/images/home.png)
+
+A Django modular-monolith **backend** and a Next.js **website** with an interactive 3D showroom car.
 
 ## What it does
 - **Showroom** with rich, bilingual car specifications and the **Doctor Check** (91-point inspection, score and
@@ -21,7 +23,8 @@ This repository holds the **backend** (Django modular monolith). The web app com
   customer. The system admin sees all business data but never anyone's account security (passwords, sessions,
   two-step secrets) and cannot edit another person's profile or act as them.
 
-Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). API documentation: `/api/docs/` on a running server.
+Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Capacity and scaling: [docs/CAPACITY.md](docs/CAPACITY.md).
+API documentation: `/api/docs/` on a running server.
 
 ## Run locally (Windows)
 Requirements: Python 3.12, PostgreSQL.

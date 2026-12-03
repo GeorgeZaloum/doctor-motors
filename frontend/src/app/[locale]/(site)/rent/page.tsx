@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CalendarX2, CloudOff, Gauge, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
@@ -87,7 +88,8 @@ export default async function RentPage({ searchParams, ...props }: LocaleParams 
     <main id="main" className="min-h-dvh bg-background pb-24">
       <NextIntlClientProvider messages={await clientMessages("Rent")}>
         <section className="relative overflow-hidden bg-dm-graphite-950 pb-10 pt-28 text-white sm:pt-32">
-          <div aria-hidden className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: "url(/scenes/night-road.jpg)" }} />
+          {/* An <Image> (not a CSS background) so the browser finds it in the HTML and gets a resized copy first. */}
+          <Image src="/scenes/night-road.jpg" alt="" aria-hidden fill priority sizes="100vw" className="object-cover opacity-40" />
           <div aria-hidden className="absolute inset-0 bg-linear-to-b from-dm-graphite-950/30 via-dm-graphite-950/60 to-dm-graphite-950" />
           <div className="relative mx-auto grid max-w-7xl gap-6 px-5 sm:px-8">
             <div className="grid max-w-2xl gap-2">

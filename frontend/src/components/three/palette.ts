@@ -1,6 +1,6 @@
 /**
- * Colors the WebGL scene reads directly (CSS tokens do not reach shaders). Day = pearl showroom,
- * night = deep rosso candy under a dark sky with the car's lights on. Keep in step with tokens.css.
+ * Colors the WebGL scene reads directly (CSS tokens do not reach shaders). Day = light showroom, night = a dark
+ * sky with the car's lights on; the car is deep rosso candy in both. Keep in step with tokens.css.
  */
 export const SCENE = {
   day: {
@@ -15,7 +15,7 @@ export const SCENE = {
   },
 } as const;
 
-/** Paint finishes. `day`/`night` are the defaults the theme switches between; the picker offers all four. */
+/** Paint finishes. The car is rosso in both themes (DEFAULT_PAINT in stores.ts); the picker offers all four. */
 export const PAINTS = {
   pearl: { color: "#e8e6e1", metalness: 0.55, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.04 },
   rosso: { color: "#8e0b22", metalness: 0.6, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.03 },

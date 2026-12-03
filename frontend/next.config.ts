@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   // The public pages are static (generateStaticParams) and revalidate their API data in the background.
   reactStrictMode: true,
   poweredByHeader: false,
+  // A second build folder (NEXT_DIST_DIR) lets a production build run while `next dev` uses .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // Django URLs end with "/", so Next must not 308 them away.
   skipTrailingSlashRedirect: true,
   // Car photos and slot images are public media served by the backend: the site serves them on its own origin.

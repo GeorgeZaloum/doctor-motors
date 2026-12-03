@@ -24,14 +24,15 @@ function createStore<T>(initial: T) {
   };
 }
 
-/** The paint the visitor picked. `null` = follow the theme (pearl by day, rosso by night). */
-export const paintStore = createStore<PaintName | null>(null);
+/** The car's paint: rosso by day and by night (the brand colour); visitors may try the others. */
+export const DEFAULT_PAINT: PaintName = "rosso";
+export const paintStore = createStore<PaintName>(DEFAULT_PAINT);
 
 /** How far the visitor has scrolled through the hero's camera tour, 0..1. */
 export const tourStore = createStore(0);
 
 export function usePaint() {
-  return useSyncExternalStore(paintStore.subscribe, paintStore.get, () => null);
+  return useSyncExternalStore(paintStore.subscribe, paintStore.get, () => DEFAULT_PAINT);
 }
 
 export function useTour() {

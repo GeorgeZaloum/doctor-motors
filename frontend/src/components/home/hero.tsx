@@ -56,6 +56,11 @@ export function Hero({ children }: { children: ReactNode }) {
   const swapped = useTourValue(isRevealed) && touring;
   const pickerShown = useTourValue(showsPicker);
   const stage = useStage(webgl);
+  // The tour height is in the server's HTML: growing the page from 1 to 5.6 screens after hydration was one big
+  // layout shift (Lighthouse CLS 1.0). Reduced motion drops it in CSS before any script runs; only a browser
+  // found to have no WebGL shrinks it afterwards.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const tall = touring || !hydrated;
 
   useEffect(() => {
     if (!touring || !tour.current) return;
@@ -76,7 +81,7 @@ export function Hero({ children }: { children: ReactNode }) {
   }, [touring]);
 
   return (
-    <div ref={tour} className={cn("relative", touring && "h-[560vh]")}>
+    <div ref={tour} className={cn("relative", tall && "h-[560vh] motion-reduce:h-auto")}>
       <section className="sticky top-0 isolate h-dvh min-h-[640px] overflow-hidden">
         <div aria-hidden className="hero-backdrop absolute inset-0 -z-10" />
         {touring && <RevealLayer shown={swapped} />}
@@ -306,9 +311,9 @@ function Captions() {
 const smooth = (v: number) => v * v * (3 - 2 * v);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-const PAINT_ORDER: PaintName[] = ["pearl", "rosso", "graphite", "midnight"];
+const PAINT_ORDER: PaintName[] = ["rosso", "pearl", "graphite", "midnight"];
 
-/** Four luxury paints; "auto" follows the theme (pearl by day, rosso by night). */
+/** Four luxury paints; the car starts in rosso (the brand colour) in both themes. */
 function PaintPicker() {
   const t = useTranslations("Home.paint");
   const picked = usePaint();
@@ -318,15 +323,6 @@ function PaintPicker() {
       aria-label={t("label")}
       className="absolute bottom-6 end-5 flex items-center gap-1.5 rounded-full border border-glass-border bg-glass p-1.5 shadow-md backdrop-blur-xl sm:end-8"
     >
-      <button
-        type="button"
-        role="radio"
-        aria-checked={picked === null}
-        onClick={() => paintStore.set(null)}
-        className="h-9 rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors aria-checked:bg-surface aria-checked:text-foreground pointer-coarse:h-11"
-      >
-        {t("auto")}
-      </button>
       {PAINT_ORDER.map((name) => (
         <button
           key={name}

@@ -45,3 +45,4 @@ next-env.d.ts
 /e2e-report/
 /test-results/
 /playwright/.cache/
+/.next-prod/

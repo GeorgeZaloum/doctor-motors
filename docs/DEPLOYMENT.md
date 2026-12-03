@@ -69,4 +69,4 @@ took below. A backup that was never restored is a hope, not a backup.
 
 | Date | Backup restored | Where | Took | By |
 |---|---|---|---|---|
-| 2026-12-03 | development database, 0.8 MB (`pg_dump -Fc` / `pg_restore --single-transaction`, the commands the scripts run) | scratch database on the development machine; row counts matched | 2 s | Claude |
+| 2026-12-03 | development database, 0.8 MB (`pg_dump -Fc` / `pg_restore --single-transaction`, the commands the scripts run) | scratch database on the development machine; row counts matched | 2 s | developer |

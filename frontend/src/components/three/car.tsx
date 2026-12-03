@@ -152,8 +152,8 @@ const FINISHES = {
 
 /**
  * Range Rover Sport 2018 by diw3d (CC BY 4.0, badges covered - see public/models/LICENSE.md).
- * Every frame it reads the night progress, the picked paint and the scroll timeline: pearl by day and deep rosso
- * by night unless the visitor picked a paint; lamps come on in sequence at dusk; in the burnout the rear wheels
+ * Every frame it reads the night progress, the paint and the scroll timeline: deep rosso by day and by night unless
+ * the visitor tries another paint; lamps come on in sequence at dusk; in the burnout the rear wheels
  * spin in place, the body shudders and the running lights flicker with the revs; at launch the car squats and
  * pulls away with its wheels turning at road speed, leaving skid marks.
  */
@@ -171,7 +171,7 @@ export function Car() {
     [],
   );
   const skidGeometry = useMemo(() => new THREE.PlaneGeometry(0.3, 1).translate(0, 0.5, 0), []);
-  const color = useRef(new THREE.Color(PAINTS.pearl.color));
+  const color = useRef(new THREE.Color(PAINTS.rosso.color));
   const goal = useRef(new THREE.Color());
   const turn = useRef(new THREE.Quaternion());
 
@@ -187,19 +187,15 @@ export function Car() {
 
   useFrame((state, delta) => {
     const night = nightStore.get();
-    const picked = paintStore.get();
+    const picked = paintStore.get(); // rosso unless the visitor tries another paint
     const time = state.clock.elapsedTime;
     const run = drive(tourStore.get());
 
-    // Paint: follow the theme, or ease towards the visitor's pick.
-    const a = FINISHES.pearl;
-    const b = FINISHES.rosso;
-    const target = picked ? FINISHES[picked] : null;
-    if (target) goal.current.copy(target.color);
-    else goal.current.copy(a.color).lerp(b.color, night);
-    color.current.lerp(goal.current, picked ? 1 - Math.exp(-delta * 4) : 1);
-    const metalness = target ? target.metalness : THREE.MathUtils.lerp(a.metalness, b.metalness, night);
-    const roughness = target ? target.roughness : THREE.MathUtils.lerp(a.roughness, b.roughness, night);
+    // Paint: the same in both themes; a change of paint eases in.
+    const target = FINISHES[picked];
+    goal.current.copy(target.color);
+    color.current.lerp(goal.current, 1 - Math.exp(-delta * 4));
+    const { metalness, roughness } = target;
     for (const material of materials.paint) {
       material.color.copy(color.current);
       material.metalness = metalness;
