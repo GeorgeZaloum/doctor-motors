@@ -1,0 +1,23 @@
+Copyright (c) 2026 GeorgeZaloum (https://github.com/GeorgeZaloum). All rights reserved.
+
+This repository is published so that its code can be read. It is NOT open source.
+
+You MAY view and read the source code on GitHub, and GitHub's own features may let you fork it there, as
+GitHub's Terms of Service require for public repositories.
+
+You MAY NOT, without the copyright holder's prior written permission:
+  1. copy, reproduce or download the code, in whole or in part, except as needed to view it;
+  2. modify it, translate it or build other works from it;
+  3. use, run, deploy or host it, for any purpose, commercial or not;
+  4. distribute, publish, sublicense, sell or rent it, or offer it as a service;
+  5. remove or change this notice or any copyright notice in the files.
+
+Any permission must be given in writing by the copyright holder. To ask for one, open an issue on the
+repository or contact the owner through GitHub.
+
+Third-party material keeps its own licence and is not covered by this notice: the 3D model, the photo and the
+demo photos listed in frontend/CREDITS.md (CC BY 4.0, the Unsplash licence and the Wikimedia Commons licences
+named there), and the open-source libraries the project installs, each under its own licence.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

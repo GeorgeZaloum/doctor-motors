@@ -103,3 +103,7 @@ cd backend
 ```
 The test run includes the architecture test (100/100 required) and a runtime guard that fails any query a module
 makes on another module's tables.
+
+## Licence
+All rights reserved - see [LICENSE](LICENSE). The code is public to be read, not to be copied, used or
+redistributed without written permission. Third-party assets keep their own licences ([frontend/CREDITS.md](frontend/CREDITS.md)).
