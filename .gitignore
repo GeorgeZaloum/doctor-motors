@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django
+backend/.env
+*.sqlite3
+media/
+staticfiles/
+
+# Node / frontend
+node_modules/
+.next/
+frontend/.env*.local
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Uploads (photos, private ID documents)
+backend/media/
+backend/private_media/
+
+# Demo photos: downloaded by tools/demo/fetch_photos.py (credits in photos/CREDITS.md)
+backend/tools/demo/photos/
+
+# Root .env for docker compose (DB_PASSWORD) and local backups
+.env
+backups/

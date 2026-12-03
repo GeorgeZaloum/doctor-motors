@@ -1,0 +1,2375 @@
+{
+  "Meta": {
+    "appName": "Doctor Motors",
+    "tagline": "Cars inspected on 91 points for sale and rent, and we buy yours, at every Doctor Motors branch."
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "loading": "Loading…",
+    "backHome": "Back to home",
+    "close": "Close"
+  },
+  "Locale": {
+    "label": "Language",
+    "switchTo": "العربية",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "Theme": {
+    "label": "Appearance",
+    "light": "Day",
+    "dark": "Night",
+    "system": "Device",
+    "toggleToDark": "Night mode",
+    "toggleToLight": "Day mode"
+  },
+  "Nav": {
+    "home": "Home",
+    "buy": "Buy a car",
+    "rent": "Rent",
+    "sell": "Sell your car",
+    "offers": "Offers",
+    "branches": "Branches",
+    "account": "My account",
+    "signIn": "Sign in",
+    "menu": "Menu",
+    "close": "Close",
+    "primary": "Main navigation"
+  },
+  "Footer": {
+    "about": "A dealership with identical branches in every city: we sell, buy and rent, and every car passes the 91-point Doctor Check before it reaches you.",
+    "explore": "Explore",
+    "company": "Company",
+    "contact": "Contact us",
+    "branches": "Our branches",
+    "newsletter": "Exclusive offers in your inbox",
+    "newsletterHint": "One email a month, no noise.",
+    "email": "Your email",
+    "subscribe": "Subscribe",
+    "doctorCheck": "91-point Doctor Check",
+    "doctorCheckHint": "Every report carries a code you can verify.",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "whatsapp": "WhatsApp",
+    "call": "Call us"
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "body": "It may have moved, or the link is wrong."
+  },
+  "Home": {
+    "eyebrow": "Damascus · Aleppo · Homs · Latakia · Tartus",
+    "title": "Inspected cars, clear prices",
+    "subtitle": "Every car passes a 91-point check before it goes on sale. Buy, rent or sell your car at any branch.",
+    "browse": "Browse cars",
+    "valuate": "Value your car",
+    "scrollHint": "Scroll to walk around the car",
+    "tour": {
+      "check": {
+        "eyebrow": "Doctor Check",
+        "title": "91 points before you see it",
+        "body": "Every car in our showroom passes the full Doctor Check, and its report carries a code you can verify."
+      },
+      "trade": {
+        "eyebrow": "Sell or trade in",
+        "title": "Your car's value in minutes",
+        "body": "An instant estimate, a check at the branch and a binding offer held for 72 hours, or put the value towards a new car."
+      },
+      "rent": {
+        "eyebrow": "Rentals",
+        "title": "For a day, a week or a month",
+        "body": "Daily, weekly and monthly rates, insurance and extras as you need them, pick-up at any branch."
+      },
+      "launch": {
+        "eyebrow": "Doctor Motors",
+        "title": "Try it yourself",
+        "body": "Feel it yourself: book a test drive at any branch, or drive it home today."
+      }
+    },
+    "paint": {
+      "label": "Paint",
+      "auto": "Auto",
+      "pearl": "Pearl",
+      "rosso": "Rosso",
+      "graphite": "Graphite",
+      "midnight": "Midnight blue"
+    },
+    "reveal": {
+      "eyebrow": "This week's picks",
+      "title": "This month's offers",
+      "body": "Special prices on selected cars, until the date shown on each offer."
+    },
+    "sound": {
+      "on": "Turn engine sound on",
+      "off": "Turn engine sound off"
+    },
+    "offers": {
+      "backdrop": "OFFERS",
+      "save": "Save {amount}",
+      "was": "Was",
+      "km": "{km} km",
+      "endsIn": "Ends in {days, plural, =0 {} one {# day} other {# days}}{days, plural, =0 {} other { }}{hours, plural, =0 {under an hour} one {# hour} other {# hours}}",
+      "fuel": {
+        "petrol": "Petrol",
+        "diesel": "Diesel",
+        "hybrid": "Hybrid",
+        "mild_hybrid": "Mild hybrid",
+        "plug_in_hybrid": "Plug-in hybrid",
+        "electric": "Electric",
+        "lpg": "LPG",
+        "cng": "CNG",
+        "hydrogen": "Hydrogen"
+      },
+      "cta": {
+        "view_car": "View the car",
+        "test_drive": "Book a test drive",
+        "rent": "Rent it",
+        "offers": "All offers",
+        "sell_car": "Sell your car"
+      },
+      "viewAll": "All offers",
+      "emptyTitle": "New offers are on their way",
+      "emptyBody": "Our team is preparing this week's offers. Browse the showroom meanwhile."
+    },
+    "search": {
+      "title": "Find your car",
+      "mode": "Search for",
+      "buy": "Buy",
+      "rent": "Rent",
+      "make": "Make",
+      "anyMake": "All makes",
+      "body": "Body",
+      "anyBody": "All bodies",
+      "budget": "Budget",
+      "anyBudget": "Any budget",
+      "upTo": "Up to ${amount}",
+      "submit": "Search",
+      "seeRentals": "See rentals"
+    },
+    "check": {
+      "eyebrow": "Doctor Check",
+      "title": "{total} checks before you see it",
+      "points": "check points",
+      "body": "No car enters our showroom before our technicians go through it item by item: structure, engine, brakes, electrics, even a road test. Every car comes with a report and a grade you can see before you decide.",
+      "facts": {
+        "report": "A detailed report for every car",
+        "verify": "A verification code printed on every report",
+        "grade": "A clear grade out of 100"
+      },
+      "verifyLink": "Verify an inspection report",
+      "checks": "{count, plural, one {# check} other {# checks}}"
+    },
+    "services": {
+      "eyebrow": "What we do",
+      "title": "Buy, rent, sell or trade in",
+      "buy": {
+        "title": "Buy",
+        "body": "Inspected cars at clear prices, with financing and delivery from any branch.",
+        "cta": "Browse the showroom"
+      },
+      "rent": {
+        "title": "Rent",
+        "body": "For a day, a week or a month, with the insurance and extras you choose.",
+        "cta": "See rentals"
+      },
+      "sell": {
+        "title": "Sell your car",
+        "body": "An instant estimate, then a binding purchase offer after a check.",
+        "cta": "Value your car"
+      },
+      "trade": {
+        "title": "Trade in",
+        "body": "Put your current car's value towards the price of your next one.",
+        "cta": "Start a trade-in"
+      }
+    },
+    "sell": {
+      "eyebrow": "Sell your car",
+      "title": "Know your car's value in two minutes",
+      "body": "We value your car from the prices of similar cars in our showroom, then check it and make a binding offer.",
+      "cta": "Start the valuation",
+      "steps": {
+        "estimate": {
+          "title": "Instant estimate",
+          "body": "Enter make, model, year and mileage, and get a price range at once."
+        },
+        "check": {
+          "title": "Check at the branch",
+          "body": "Our technicians inspect the car at a time you choose."
+        },
+        "offer": {
+          "title": "Binding offer for 72 h",
+          "body": "A final purchase offer valid for three days, or a trade-in value for a new car."
+        }
+      }
+    },
+    "branches": {
+      "eyebrow": "Our branches",
+      "title": "A branch near you",
+      "body": "The same services and prices at every branch; start at one and finish at another.",
+      "hours": "Open {from}–{to}",
+      "closedOn": "closed {days}",
+      "stats": {
+        "cars": "cars on display now",
+        "branches": "branches",
+        "points": "check points per car",
+        "hours": "hours a purchase offer holds"
+      },
+      "dayUntil": "{day} until {to}",
+      "dayHours": "{day} {from}–{to}"
+    },
+    "promises": {
+      "eyebrow": "Our commitments",
+      "title": "What we commit to",
+      "inspected": {
+        "title": "Inspected before it's shown",
+        "body": "Every car passes the full Doctor Check before it appears in the showroom."
+      },
+      "verifiable": {
+        "title": "A report you can verify",
+        "body": "A code on every report proves it came from us and was not changed."
+      },
+      "transparent": {
+        "title": "A clear invoice",
+        "body": "Price, discounts and fees are listed line by line on the invoice."
+      },
+      "binding": {
+        "title": "A binding offer",
+        "body": "When we offer to buy your car, we hold that price for 72 hours."
+      }
+    },
+    "final": {
+      "title": "Ready for a test drive?",
+      "body": "Book a time for any car in the showroom, or visit your nearest branch.",
+      "testDrive": "Book a test drive",
+      "visit": "Visit a branch"
+    },
+    "road": {
+      "eyebrow": "Test drive",
+      "title": "We road-test every car before it goes on sale",
+      "body": "Our technicians drive every car on a fixed route with a highway stretch, a climb, bends and hard braking, and record the result in its inspection report.",
+      "circle": "Test drives at every branch, with one of our technicians beside you if you like.",
+      "window": "Book a test drive of any car in the showroom.",
+      "cta": "Pick a car",
+      "facts": {
+        "route": {
+          "label": "Road-test route for every car",
+          "value": "38 km"
+        },
+        "drive": {
+          "label": "Test drive length",
+          "value": "30 min"
+        },
+        "price": {
+          "label": "What it costs you",
+          "value": "Free"
+        }
+      }
+    }
+  },
+  "Showroom": {
+    "eyebrow": "The showroom",
+    "title": "Cars for sale",
+    "subtitle": "Every car here is inspected on 91 points, with its full report on its page.",
+    "count": "{count, plural, =0 {No cars match} one {# car} other {# cars}}",
+    "reserved": "Reserved",
+    "km": "km",
+    "doctorScore": "Doctor Check score",
+    "removeFilter": "Remove filter",
+    "emptyTitle": "No car matches these filters",
+    "emptyBody": "Try a wider price or year range, or remove a filter.",
+    "unavailableTitle": "The showroom can't be reached right now",
+    "unavailableBody": "Please try again in a moment.",
+    "prev": "Previous page",
+    "next": "Next page",
+    "pages": "Pages",
+    "pageN": "Page {n}",
+    "chips": {
+      "price_min": "From {value}",
+      "price_max": "Up to {value}",
+      "year_min": "From {value}",
+      "year_max": "Up to {value}",
+      "mileage_max": "Up to {value} km",
+      "score_min": "Doctor score {value}+"
+    },
+    "sort": {
+      "label": "Sort",
+      "newest": "Newest",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "year_desc": "Year: newest first",
+      "mileage_asc": "Lowest mileage",
+      "score_desc": "Best Doctor score"
+    },
+    "filters": {
+      "title": "Filters",
+      "search": "Make or model, e.g. Camry",
+      "searchGo": "Search",
+      "make": "Make",
+      "model": "Model",
+      "any": "Any",
+      "pickMake": "Choose a make first",
+      "body": "Body type",
+      "fuel": "Fuel",
+      "transmission": "Gearbox",
+      "condition": "Condition",
+      "price": "Price",
+      "year": "Year",
+      "from": "from",
+      "to": "to",
+      "mileageMax": "Mileage",
+      "score": "Doctor score",
+      "scoreAtLeast": "{score} or more",
+      "branch": "Branch",
+      "anyBranch": "All branches",
+      "clear": "Reset filters",
+      "close": "Close",
+      "show": "Show cars",
+      "more": "More filters",
+      "allMakes": "All makes",
+      "quick": "Quick picks",
+      "priceUnder": "Under {value}",
+      "priceOver": "Over {value}",
+      "yearFrom": "Year from",
+      "kmUpTo": "Up to {km} km",
+      "hide": "Hide",
+      "showAll": "Show filters",
+      "searchLabel": "Search",
+      "allModels": "All models",
+      "priceFrom": "Price from",
+      "priceTo": "Price to",
+      "yearTo": "Year to",
+      "noMin": "No minimum",
+      "noMax": "No maximum",
+      "found": "{count, plural, =0 {No matching cars} one {1 matching car} other {# matching cars}}"
+    },
+    "priceOnRequest": "Price on request"
+  },
+  "Car": {
+    "back": "Back to the showroom",
+    "breadcrumb": "Breadcrumb",
+    "reserved": "Reserved",
+    "priceOnRequest": "Price on request",
+    "priceNote": "Final price, Doctor Check included.",
+    "km": "km",
+    "facts": {
+      "mileage": "Mileage",
+      "fuel": "Fuel",
+      "gearbox": "Gearbox"
+    },
+    "doctorLink": "Doctor Check: grade {grade} · {score}/100",
+    "reserve": "Reserve this car",
+    "testDrive": "Book a test drive",
+    "stock": "Stock no. {stock}",
+    "vin": "VIN …{vin}",
+    "about": "About this car",
+    "specs": "Specifications",
+    "more": "More details",
+    "features": "Features",
+    "similar": "Similar cars",
+    "metaDescription": "{name} at Doctor Motors, inspected on 91 points, with its full inspection report.",
+    "downTitle": "This car can't be loaded right now",
+    "downBody": "Please try again in a moment.",
+    "yes": "Yes",
+    "no": "No",
+    "groups": {
+      "engine": "Engine & drive",
+      "body": "Body & interior",
+      "history": "Condition & history"
+    },
+    "spec": {
+      "engine": "Engine",
+      "cylinders": "Cylinders",
+      "horsepower": "Power",
+      "torque": "Torque",
+      "gears": "Gears",
+      "drivetrain": "Drivetrain",
+      "topSpeed": "Top speed",
+      "acceleration": "0–100 km/h",
+      "consumption": "Consumption",
+      "battery": "Battery",
+      "range": "Electric range",
+      "body": "Body",
+      "doors": "Doors",
+      "seats": "Seats",
+      "exterior": "Exterior colour",
+      "interior": "Interior",
+      "regional": "Regional specs",
+      "condition": "Condition",
+      "mileage": "Mileage",
+      "owners": "Previous owners",
+      "accidents": "Accident history",
+      "paint": "Paint",
+      "service": "Service history",
+      "warrantyUntil": "Warranty until",
+      "warrantyKm": "Warranty up to"
+    },
+    "units": {
+      "cc": "cc",
+      "hp": "hp",
+      "nm": "Nm",
+      "kmh": "km/h",
+      "s": "s",
+      "l100": "L/100 km",
+      "kwh": "kWh"
+    },
+    "gallery": {
+      "none": "Photos coming soon",
+      "photoOf": "{name}, photo {n} of {count}",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "open": "Open photos full screen",
+      "thumbs": "All photos",
+      "counter": "Photo {n} of {count}",
+      "close": "Close"
+    },
+    "report": {
+      "title": "Doctor Check report",
+      "lead": "91 points checked by our technicians before the car was listed.",
+      "score": "Doctor Check score",
+      "certified": "Doctor-certified",
+      "inspectedOn": "Inspected on {date}",
+      "passed": "passed",
+      "attention": "need attention",
+      "failed": "failed",
+      "odometer": "at",
+      "km": "km",
+      "issues": "{count, plural, one {# finding} other {# findings}}",
+      "allClear": "All {count} passed",
+      "noneTitle": "The Doctor Check report is being prepared",
+      "noneBody": "Every car is inspected before it is sold; ask the branch for the report.",
+      "result": {
+        "pass": "passed",
+        "attention": "needs attention",
+        "fail": "failed",
+        "na": "not applicable"
+      }
+    },
+    "branch": {
+      "title": "Where to see it",
+      "today": "Today",
+      "closedToday": "Closed today"
+    },
+    "save": "Save",
+    "saved": "Saved",
+    "reserveFlow": {
+      "title": "Reserve this car",
+      "subtitle": "A {deposit} deposit takes the car off the market for you while you decide.",
+      "refundable": "The deposit is refundable, and it counts towards the price if you buy.",
+      "payWithin": "Pay it within {minutes} minutes, or the reservation lapses.",
+      "hold": "Once paid, the car is held for you for {hours} hours.",
+      "confirm": "Reserve and pay {deposit}",
+      "working": "Opening the payment page…"
+    },
+    "driveFlow": {
+      "title": "Book a test drive",
+      "subtitle": "{minutes} minutes with the car at its branch. Pick a day and a time.",
+      "day": "Day",
+      "time": "Time",
+      "noSlots": "No free times left that day. Try another day.",
+      "noDays": "The branch has no opening days in the next two weeks. Please call the branch.",
+      "confirm": "Book this time",
+      "doneTitle": "Test drive booked",
+      "doneBody": "{when}. The branch will confirm it shortly; you can see it in your bookings.",
+      "toBookings": "Go to my bookings"
+    }
+  },
+  "Auth": {
+    "panel": {
+      "eyebrow": "Doctor Motors account",
+      "title": "Your garage, in one place",
+      "body": "Reserve a car, book a test drive, and follow your rental and your sell request. Your inspection reports stay in your account.",
+      "points": {
+        "reserve": "Reserve a car with a refundable deposit",
+        "drive": "Book test drives at any branch",
+        "track": "Follow every deal step by step"
+      }
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "fullName": "Full name",
+      "phone": "Mobile number",
+      "language": "Language for messages",
+      "code": "Six-digit code",
+      "optional": "Optional"
+    },
+    "show": "Show password",
+    "hide": "Hide password",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to follow your cars, bookings and deals.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot your password?",
+      "noAccount": "New to Doctor Motors?",
+      "register": "Create an account",
+      "intent": {
+        "reserve": "Sign in to reserve this car. You will go straight back to it.",
+        "test_drive": "Sign in to book your test drive. You will go straight back to the car."
+      },
+      "expired": "Your session ended. Please sign in again.",
+      "signedOut": "You have signed out on every device.",
+      "verified": "Your email is confirmed. Sign in to continue.",
+      "passwordSet": "Your password is saved. Sign in with it now.",
+      "notVerified": "Confirm your email first; we sent you a link.",
+      "resend": "Send the link again",
+      "resent": "If the address has an account waiting, a new link is on its way."
+    },
+    "mfa": {
+      "title": "Two-step sign-in",
+      "subtitle": "Enter the code from your authenticator app, or one of your recovery codes.",
+      "submit": "Verify and sign in",
+      "back": "Use another account"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "One account for buying, renting and selling at every branch.",
+      "submit": "Create account",
+      "submitting": "Creating…",
+      "haveAccount": "Already have an account?",
+      "login": "Sign in",
+      "terms": "By creating an account you agree to be contacted about your requests.",
+      "passwordHelp": "At least 10 characters, not only numbers, and not close to your name or email.",
+      "sentTitle": "Check your inbox",
+      "sentBody": "We sent a confirmation link to {email}. Open it within 48 hours to activate your account.",
+      "sentHint": "No email? Check the spam folder or send it again.",
+      "resend": "Send the link again",
+      "resent": "Sent. It can take a minute to arrive."
+    },
+    "verify": {
+      "title": "Confirm your email",
+      "subtitle": "One click and your account is ready.",
+      "submit": "Confirm my email",
+      "submitting": "Confirming…",
+      "doneTitle": "Email confirmed",
+      "doneBody": "Your account is active. Sign in to continue.",
+      "toLogin": "Sign in",
+      "missing": "This link is incomplete. Open the full link from the email, or ask for a new one.",
+      "invalid": "This link has expired or was already used. Sign in, and if your email still needs confirming we will send a new link."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your account email and we will send you a link to choose a new password.",
+      "submit": "Send the link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your inbox",
+      "sentBody": "If {email} has an account, a reset link is on its way. It works for one hour.",
+      "back": "Back to sign in"
+    },
+    "setPassword": {
+      "resetTitle": "Choose a new password",
+      "resetSubtitle": "Every device signed in with the old password will be signed out.",
+      "inviteTitle": "Welcome to Doctor Motors",
+      "inviteSubtitle": "Choose the password for your new account.",
+      "submit": "Save password",
+      "submitting": "Saving…",
+      "invalid": "This link has expired or was already used.",
+      "again": "Ask for a new link"
+    },
+    "errors": {
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "nameRequired": "Enter your full name.",
+      "passwordShort": "Use at least 10 characters.",
+      "passwordMismatch": "The two passwords do not match.",
+      "passwordWeak": "Choose a stronger password: at least 10 characters, not only numbers, not a common password and not close to your name or email.",
+      "codeRequired": "Enter the code.",
+      "invalidCredentials": "The email or password is not right.",
+      "wrongCode": "The code is not right.",
+      "challengeExpired": "The sign-in step expired. Sign in again.",
+      "throttled": "Too many attempts. Wait a minute and try again.",
+      "network": "The server cannot be reached right now. Please try again.",
+      "generic": "Something went wrong. Please try again.",
+      "inactive": "This account is not active. Contact a branch for help."
+    },
+    "demo": {
+      "title": "Demo accounts",
+      "subtitle": "One click signs you in as any demo account. Development and local demo builds only.",
+      "failed": "Could not sign in. Load the demo data first (run.bat --demo).",
+      "note": "All demo accounts share one password (see README). This page does not exist on a real deployment.",
+      "roles": {
+        "system_admin": "System admin",
+        "sales_manager": "Sales manager",
+        "rental_manager": "Rental manager",
+        "accountant": "Accountant",
+        "sales_agent": "Sales agent",
+        "rental_agent": "Rental agent",
+        "inspector": "Inspector",
+        "customer_ar": "Customer (Arabic)",
+        "customer_en": "Customer (English)"
+      },
+      "hints": {
+        "system_admin": "Everything, every branch",
+        "sales_manager": "Sales, buying, offers, approvals",
+        "rental_manager": "Rentals, fleet prices, offers",
+        "accountant": "Invoices, payments, finance",
+        "sales_agent": "Leads, test drives, deals (Damascus)",
+        "rental_agent": "Rental bookings (Damascus)",
+        "inspector": "Doctor Check inspections (Damascus)",
+        "customer_ar": "Verified licence, bookings and purchases",
+        "customer_en": "A customer using the English site"
+      }
+    }
+  },
+  "Account": {
+    "title": "My account",
+    "greeting": "Hello, {name}",
+    "subtitle": "Your reservations, rentals, invoices and sell requests.",
+    "nav": {
+      "label": "Account sections",
+      "overview": "Overview",
+      "profile": "Profile",
+      "bookings": "Bookings & drives",
+      "purchases": "Purchases",
+      "rentals": "Rentals",
+      "sell": "Sell requests",
+      "payments": "Payments",
+      "notifications": "Notifications",
+      "unread": "{count} unread"
+    },
+    "soon": "Soon",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "email": "Email",
+    "phone": "Mobile",
+    "verified": "Confirmed",
+    "notVerified": "Not confirmed",
+    "noPhone": "Not added yet",
+    "staffTitle": "Staff account",
+    "staffBody": "You are signed in with a staff role ({role}). Staff tools come in a later release; for now this page shows your own account.",
+    "roles": {
+      "system_admin": "System admin",
+      "sales_manager": "Sales manager",
+      "rental_manager": "Rental manager",
+      "accountant": "Accountant",
+      "sales_agent": "Sales agent",
+      "rental_agent": "Rental agent",
+      "inspector": "Inspector",
+      "customer": "Customer"
+    },
+    "quick": {
+      "title": "Start something",
+      "buy": "Find a car",
+      "buyBody": "Browse the showroom and reserve with a deposit.",
+      "rent": "Rent a car",
+      "rentBody": "Pick a branch, dates and drive.",
+      "sell": "Sell your car",
+      "sellBody": "Get an offer after a Doctor Check."
+    },
+    "activity": {
+      "title": "Your activity",
+      "empty": "Your bookings, purchases, rentals and sell requests will appear here.",
+      "browse": "Browse the showroom",
+      "toPay": "Invoices to pay",
+      "reservations": "Reservations",
+      "drives": "Upcoming test drives",
+      "deals": "Purchases in progress",
+      "rentals": "Active rentals",
+      "sell": "Open sell requests"
+    },
+    "down": "We cannot load your account right now. Please try again in a moment.",
+    "payments": {
+      "title": "Payments",
+      "subtitle": "Invoices, installment plans and receipts. Online payments open the provider's secure page; card details never reach us.",
+      "due": "Waiting for payment",
+      "nothingDue": "Nothing to pay right now.",
+      "pay": "Pay now",
+      "number": "Invoice",
+      "kind": "For",
+      "issued": "Issued",
+      "total": "Total",
+      "status": "Status",
+      "dueDate": "Due",
+      "balance": "Left to pay",
+      "plans": "Installment plans",
+      "planTitle": "{months}-month plan",
+      "monthly": "Monthly",
+      "progressLabel": "Paid",
+      "progress": "{paid} of {months}",
+      "nextDue": "Next due",
+      "planStatus": {
+        "active": "Running",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "history": "All invoices",
+      "noInvoices": "No invoices yet.",
+      "receipts": "Payments made",
+      "kinds": {
+        "sale": "Car purchase",
+        "reservation_deposit": "Reservation deposit",
+        "down_payment": "Down payment",
+        "installment": "Installment",
+        "rental": "Rental",
+        "security_deposit": "Security deposit",
+        "rental_charges": "Rental charges",
+        "other": "Other"
+      },
+      "statuses": {
+        "issued": "To pay",
+        "partially_paid": "Partly paid",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "void": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "methods": {
+        "online_card": "Card online",
+        "cash": "Cash",
+        "bank_transfer": "Bank transfer",
+        "pos_card": "Card at branch",
+        "cheque": "Cheque"
+      },
+      "paymentStatus": {
+        "pending": "Pending",
+        "succeeded": "Succeeded",
+        "failed": "Failed"
+      },
+      "down": "We cannot load your payments right now. Please try again in a moment."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "subtitle": "Updates on your bookings, deals, rentals and sell requests.",
+      "empty": "No notifications yet.",
+      "readAll": "Mark all as read",
+      "markRead": "Mark as read",
+      "open": "Open",
+      "unread": "unread",
+      "down": "We cannot load your notifications right now."
+    },
+    "bookings": {
+      "title": "Bookings & test drives",
+      "subtitle": "Cars you reserved with a deposit, your test drives and the cars you saved.",
+      "browse": "Browse the showroom",
+      "reservations": "Reservations",
+      "noReservations": "No reservations. Reserve a car from its page to hold it with a refundable deposit.",
+      "drives": "Upcoming test drives",
+      "noDrives": "No test drives booked.",
+      "pastDrives": "Earlier test drives ({count})",
+      "wishlist": "Saved cars",
+      "noWishlist": "Tap “Save” on a car page to keep it here.",
+      "gone": "This car is no longer in the showroom.",
+      "remove": "Remove",
+      "car": "Car #{id}",
+      "deposit": "Deposit",
+      "branch": "Branch",
+      "payBefore": "Pay before",
+      "heldUntil": "Held until",
+      "created": "Created",
+      "when": "When",
+      "payDeposit": "Pay the deposit",
+      "cancel": "Cancel",
+      "activeHint": "The car is held for you. Visit the branch or wait for our sales agent's call to complete the purchase.",
+      "confirmCancelReservation": "Cancel this reservation? A paid deposit is refunded.",
+      "confirmCancelDrive": "Cancel this test drive?",
+      "reservationStatus": {
+        "pending_payment": "Awaiting deposit",
+        "active": "Held for you",
+        "converted": "Became a purchase",
+        "expired": "Lapsed",
+        "cancelled": "Cancelled"
+      },
+      "driveStatus": {
+        "requested": "Requested",
+        "confirmed": "Confirmed",
+        "completed": "Done",
+        "no_show": "Missed",
+        "cancelled": "Cancelled"
+      },
+      "down": "We cannot load your bookings right now."
+    },
+    "purchases": {
+      "title": "Purchases",
+      "subtitle": "Your car deals from offer to handover. Our sales agent prepares the deal; you sign and pay here.",
+      "empty": "No purchases yet. Reserve a car or visit a branch, and your deal will appear here.",
+      "car": "Car #{id}",
+      "progress": "Deal progress",
+      "steps": {
+        "pending_approval": "Approval",
+        "awaiting_signature": "Contract",
+        "awaiting_payment": "Payment",
+        "paid": "Paid",
+        "delivered": "Handed over"
+      },
+      "statuses": {
+        "draft": "Being prepared",
+        "pending_approval": "Awaiting approval",
+        "awaiting_signature": "Sign the contract",
+        "awaiting_payment": "Awaiting payment",
+        "paid": "Paid",
+        "delivered": "Handed over",
+        "cancelled": "Cancelled"
+      },
+      "listPrice": "List price",
+      "discount": "Discount",
+      "tradeIn": "Trade-in",
+      "depositCredit": "Deposit paid",
+      "final": "You pay",
+      "payment": "Payment",
+      "full": "In full",
+      "installments": "{months} months, {down} down",
+      "readSign": "Read & sign the contract",
+      "contractTitle": "Sale contract",
+      "contractHint": "Read the full text. Your signature is tied to exactly this version.",
+      "agree": "I have read the contract and I agree to it.",
+      "sign": "Sign the contract",
+      "payFull": "Pay the price",
+      "payDown": "Pay the down payment",
+      "approvalHint": "A sales manager is approving the price. We will notify you when the contract is ready.",
+      "paidHint": "Paid in full. The branch will call you to arrange the handover.",
+      "down": "We cannot load your purchases right now."
+    },
+    "rentals": {
+      "title": "Rentals",
+      "subtitle": "Your rental bookings, payments and any charges after the return.",
+      "new": "Rent a car",
+      "empty": "No rentals yet.",
+      "car": "Car #{id}",
+      "pickup": "Pickup",
+      "return": "Return",
+      "days": "Length",
+      "daysValue": "{days, plural, one {# day} other {# days}} · {km} km included",
+      "total": "Rental",
+      "deposit": "Security deposit",
+      "depositState": {
+        "paid": "paid",
+        "due": "to pay before pickup",
+        "refunded": "refunded"
+      },
+      "payRental": "Pay the rental",
+      "payDeposit": "Pay the deposit",
+      "payCharges": "Pay the charges",
+      "cancel": "Cancel",
+      "confirmCancel": "Cancel this booking? Within 24 hours of pickup one day is kept.",
+      "payBy": "Pay before {when}, or the booking lapses.",
+      "confirmedHint": "Confirmed. Bring your driving license and pay the deposit before pickup.",
+      "statuses": {
+        "pending_payment": "Awaiting payment",
+        "confirmed": "Confirmed",
+        "active": "On the road",
+        "completed": "Returned",
+        "cancelled": "Cancelled",
+        "expired": "Lapsed",
+        "no_show": "Not picked up"
+      },
+      "charges": {
+        "extra_km": "Extra kilometres",
+        "late_return": "Late return",
+        "fuel": "Fuel",
+        "damage": "Damage",
+        "cleaning": "Cleaning"
+      },
+      "down": "We cannot load your rentals right now.",
+      "daysUnlimited": "{days, plural, one {1 day} other {# days}} · unlimited km",
+      "fuel": "Fuel",
+      "fuelPrepaid": "Prepaid tank; return it at any level",
+      "fuelFull": "Return it full, otherwise {fee} per eighth of a tank",
+      "fuelFullPlain": "Return it with a full tank"
+    },
+    "sell": {
+      "title": "Sell requests",
+      "subtitle": "Cars you offered us, the Doctor Check appointment and our offers.",
+      "new": "New request",
+      "start": "Value my car",
+      "empty": "No sell or trade-in requests yet.",
+      "purpose": "Purpose",
+      "purposes": {
+        "sell": "Sell",
+        "trade_in": "Trade-in"
+      },
+      "mileage": "Mileage",
+      "branch": "Branch",
+      "estimate": "Estimate",
+      "appointment": "Inspection",
+      "offerTitle": "Our binding offer",
+      "offerExpires": "Valid until {when}.",
+      "accept": "Accept the offer",
+      "reject": "Decline",
+      "cancel": "Cancel request",
+      "confirmAccept": "Accept {amount} for your car? This is binding.",
+      "confirmReject": "Decline this offer?",
+      "confirmCancel": "Cancel this request?",
+      "submittedHint": "We received your request and will call you to book the inspection.",
+      "acceptedHint": "Offer accepted. The branch will arrange the paperwork and payment with you.",
+      "statuses": {
+        "submitted": "Received",
+        "appointment": "Inspection booked",
+        "appraised": "Inspected",
+        "offered": "Offer ready",
+        "accepted": "Accepted",
+        "rejected": "Declined",
+        "expired": "Offer expired",
+        "purchased": "Bought",
+        "credited": "Credit issued",
+        "cancelled": "Cancelled"
+      },
+      "credits": "Trade-in credits",
+      "creditUntil": "Use before {when}",
+      "creditStatus": {
+        "available": "Available",
+        "used": "Used",
+        "expired": "Expired",
+        "cancelled": "Cancelled"
+      },
+      "down": "We cannot load your requests right now."
+    }
+  },
+  "Errors": {
+    "network": "The server cannot be reached right now. Please try again.",
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "We could not find that. It may have been removed.",
+    "conflict": "This is no longer available; someone got there first.",
+    "throttled": "Too many attempts. Wait a minute and try again.",
+    "signedOut": "Your session ended. Please sign in again.",
+    "known": {
+      "hourAhead": "Book at least one hour ahead.",
+      "branchClosed": "The branch is closed at that time. Pick a time within opening hours.",
+      "tooManyDrives": "You already have two test drives booked. Cancel one to book another.",
+      "slotTaken": "This time was just taken. Please pick another.",
+      "driveOver": "This test drive is already over.",
+      "alreadyReserved": "You already have a car reserved. Cancel it first to reserve another.",
+      "carUnavailable": "This car is no longer available.",
+      "reservationClosed": "This reservation is already closed.",
+      "contractChanged": "The contract changed since you opened it. Please read it again.",
+      "notAwaitingSignature": "This contract is not waiting for your signature.",
+      "rentalOverlap": "The car is already booked for part of those dates.",
+      "cannotBook": "This car cannot be booked right now.",
+      "pickupClosed": "The pickup branch is closed at that time.",
+      "returnClosed": "The return branch is closed at that time.",
+      "badTimes": "The return must be after the pickup, and the pickup cannot be in the past.",
+      "pickupWhereParked": "This car is picked up at the branch where it is parked.",
+      "bookingStarted": "Only a booking that has not started can be cancelled.",
+      "noLicense": "Add your driving license in your profile first.",
+      "licenseExpired": "Your driving license has expired. Update it in your profile.",
+      "licenseUnchecked": "A branch has to check your driving license first.",
+      "licensePhoto": "Upload a photo of your driving license in your profile first.",
+      "tooManyRequests": "You already have several requests open. Finish or cancel one first.",
+      "requestLocked": "This request can no longer be cancelled.",
+      "requestClosed": "This request is closed.",
+      "noOffer": "There is no open offer.",
+      "offerExpired": "This offer has expired. Ask the branch for a new one.",
+      "tooManyDocuments": "Too many documents. Delete an old one first.",
+      "birthFuture": "The date of birth cannot be in the future."
+    }
+  },
+  "Profile": {
+    "title": "Profile",
+    "subtitle": "Your details, driving license and documents. We need a valid license before a rental.",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "down": "We cannot load your profile right now.",
+    "personal": {
+      "title": "Personal details",
+      "subtitle": "How we address you and where messages go.",
+      "fullName": "Full name",
+      "email": "Email",
+      "emailHelp": "To change your email, contact a branch.",
+      "phone": "Mobile number",
+      "language": "Language for messages"
+    },
+    "license": {
+      "title": "Identity & driving license",
+      "subtitle": "Needed for rentals and contracts. A branch checks the license before your first rental.",
+      "verified": "License verified",
+      "notVerified": "Not verified yet",
+      "nationalId": "National ID number",
+      "birth": "Date of birth",
+      "number": "Driving license number",
+      "expiry": "License expiry",
+      "city": "City",
+      "address": "Address"
+    },
+    "documents": {
+      "title": "Documents",
+      "subtitle": "Photos or scans of your license and ID. Only you and our staff can open them.",
+      "empty": "No documents uploaded yet.",
+      "kind": "Document type",
+      "upload": "Upload a file",
+      "hint": "JPG, PNG, WebP or PDF, up to 8 MB.",
+      "tooBig": "The file is larger than 8 MB.",
+      "download": "Download",
+      "delete": "Delete",
+      "confirmDelete": "Delete this document?",
+      "kinds": {
+        "driving_license": "Driving license",
+        "national_id": "National ID",
+        "passport": "Passport"
+      }
+    },
+    "prefs": {
+      "title": "Notifications",
+      "subtitle": "Where we tell you about your bookings and deals.",
+      "email": "Email",
+      "whatsapp": "WhatsApp"
+    },
+    "password": {
+      "title": "Password",
+      "subtitle": "Changing it signs you out on every other device.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "submit": "Change password",
+      "done": "Password changed. Other devices were signed out.",
+      "wrong": "The current password is not right."
+    }
+  },
+  "Pay": {
+    "opening": "Opening secure payment…",
+    "outcome": {
+      "checking": "Checking your payment…",
+      "paid": "Payment received. Thank you.",
+      "pending": "Your payment is still being processed. This page will update when it is confirmed.",
+      "failed": "The payment did not go through. You can try again.",
+      "cancelled": "You left the payment page; nothing was charged."
+    }
+  },
+  "Rent": {
+    "eyebrow": "Rentals",
+    "title": "Rent a car",
+    "subtitle": "Every rental car passes the same inspection as our cars for sale. Choose where and when, pay online, pick up the keys.",
+    "fleet": "Our rental fleet",
+    "resultsAt": "Free cars at {branch}",
+    "forDays": "Prices for {days, plural, one {# day} other {# days}}",
+    "perDay": "day",
+    "estimate": "Estimated total",
+    "deposit": "{amount} refundable deposit",
+    "km": "{km} km/day included",
+    "tiers": "{week}/day for a week+, {month}/day for a month+",
+    "book": {
+      "title": "Your rental",
+      "back": "Back to the results",
+      "branches": "Branches",
+      "dates": "Dates",
+      "days": "{days, plural, one {# day} other {# days}}",
+      "extras": "Extras",
+      "insuranceHint": "Lowers your liability for damage to zero.",
+      "perDay": "per day",
+      "perBooking": "once",
+      "coupon": "Coupon code",
+      "apply": "Apply",
+      "couponBad": "This coupon does not apply to this rental.",
+      "couponOk": "Coupon {code} applied.",
+      "summary": "Price",
+      "discount": "Discount",
+      "total": "To pay now",
+      "depositNote": "Plus a {amount} refundable security deposit, paid before you pick up the keys.",
+      "pricing": "Calculating the price…",
+      "confirm": "Book and pay",
+      "working": "Opening the payment page…",
+      "cancelNote": "Free cancellation until {hours} hours before pickup.",
+      "toProfile": "Open my profile",
+      "returnElsewhere": "I'll return it to another branch",
+      "returnBranch": "Return branch",
+      "oneWayNote": "A one-way fee is added to the price.",
+      "pickupAt": "Pick-up at {branch}"
+    },
+    "pickDates": "Choose dates first",
+    "busy": "Booked on these dates",
+    "unknown": "Check and book",
+    "none": "No rental cars at this branch right now.",
+    "down": "We cannot load the fleet right now. Please try again shortly.",
+    "badSearch": "Those dates did not work. Pick a return after the pickup, up to 90 days.",
+    "promise": {
+      "check": "Every car is Doctor-checked before each rental.",
+      "cancel": "Free cancellation up to 24 hours before pickup.",
+      "license": "Bring a valid driving license; we check it before your first rental."
+    },
+    "search": {
+      "pickupBranch": "Pickup branch",
+      "returnBranch": "Return branch",
+      "pickup": "Pickup",
+      "return": "Return",
+      "submit": "Search",
+      "submitDays": "Search · {days, plural, one {# day} other {# days}}",
+      "invalid": "Return must be after pickup."
+    },
+    "bookCar": "Book this car",
+    "subtitleSimple": "Choose where and when, and see every free car with the price of the whole rental.",
+    "available": "{count, plural, =0 {No cars free} one {1 car free} other {# cars free}}",
+    "allBooked": "Every matching car is booked on these days. Try another day or a shorter stay.",
+    "noMatch": "No cars match this choice.",
+    "showBooked": "Show {count, plural, one {the car} other {# cars}} booked on these days",
+    "hideBooked": "Hide booked cars",
+    "manual": "Manual",
+    "automaticShort": "Automatic",
+    "perDayLong": "per day",
+    "totalFor": "total for {days, plural, one {1 day} other {# days}}",
+    "seats": "{n} seats",
+    "stay": {
+      "when": "When do you pick it up?",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "time": "Time",
+      "closed": "Branches are closed that day.",
+      "length": "For how long?",
+      "days": "{n, plural, one {1 day} other {# days}}",
+      "show": "Show free cars"
+    },
+    "filters": {
+      "city": "City",
+      "everywhere": "All cities",
+      "kind": "Kind of car",
+      "kinds": {
+        "small": "Small & economy",
+        "sedan": "Sedan",
+        "suv": "SUV & family",
+        "seven": "7 seats",
+        "pickup": "Pickup"
+      },
+      "automatic": "Automatic only",
+      "cheapFirst": "Cheapest first",
+      "dearFirst": "Dearest first",
+      "clear": "Clear filters",
+      "anyKind": "All kinds",
+      "gearbox": "Gearbox",
+      "anyGearbox": "Any",
+      "order": "Order"
+    },
+    "bar": {
+      "where": "Pick-up location",
+      "anyBranch": "All branches",
+      "pickDate": "Pick-up date",
+      "pickTime": "Pick-up time",
+      "backDate": "Return date",
+      "backTime": "Return time",
+      "search": "Search · {days, plural, one {1 day} other {# days}}",
+      "searchPlain": "Search",
+      "closedNote": "Greyed days can't be booked: branches are closed on {days}, and past days are over.",
+      "pastNote": "Greyed days can't be booked.",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "drive": {
+      "unlimited": "Unlimited kilometres",
+      "kmDay": "{km} km a day included, then {fee} per km",
+      "kmTrip": "{km} km included in this rental, then {fee} per extra km",
+      "fullTank": "Picked up full, returned full",
+      "fullCharge": "Picked up charged, returned charged",
+      "prepaidTank": "Prepaid full tank ({price}); return it at any level",
+      "prepaidCharge": "Prepaid full charge ({price}); return it at any level",
+      "refuelFee": "Missing fuel: {fee} per eighth of a tank",
+      "rechargeFee": "Missing charge: {fee} per eighth of the battery",
+      "estimateFuel": "Fuel costs about {cost} per 100 km",
+      "estimateCharge": "Charging costs about {cost} per 100 km",
+      "title": "Driving costs",
+      "note": "Priced at today's fuel and electricity prices; anything owed shows on the return invoice."
+    }
+  },
+  "Sell": {
+    "eyebrow": "Sell or trade in",
+    "title": "Sell or trade in your car",
+    "subtitle": "Know its value in a minute, then bring it to any branch for a check and a binding offer, paid on the spot or credited to your next car.",
+    "steps": {
+      "estimate": {
+        "title": "Instant estimate",
+        "body": "A fair range from real market values for your make, model and year."
+      },
+      "check": {
+        "title": "Doctor Check at a branch",
+        "body": "Our inspector checks the car in about an hour, at a time that suits you."
+      },
+      "offer": {
+        "title": "Binding offer",
+        "body": "A firm price that stands for {hours} hours. Accept it here with one tap."
+      }
+    },
+    "estimate": {
+      "title": "What is my car worth?",
+      "subtitle": "No sign-in needed.",
+      "submit": "Get my estimate",
+      "range": "Estimated value",
+      "note": "The final offer follows the Doctor Check; a full service history and two keys help.",
+      "noBase": "We do not have market data for this car yet. Send a request and we will value it at the branch.",
+      "offer": "Get a binding offer"
+    },
+    "tradeIn": {
+      "title": "Trade in towards your next car",
+      "body": "Your car's value becomes a credit you can use on any car in our showroom.",
+      "cta": "Start a trade-in"
+    },
+    "direct": {
+      "title": "Book the inspection directly",
+      "body": "Already know you want to sell? Send the details and choose a branch.",
+      "cta": "Send a sell request"
+    },
+    "fields": {
+      "make": "Make",
+      "model": "Model",
+      "choose": "Choose…",
+      "year": "Year",
+      "mileage": "Mileage (km)",
+      "condition": "Overall condition",
+      "accident": "Accident history",
+      "trim": "Trim",
+      "fuel": "Fuel",
+      "gearbox": "Gearbox",
+      "color": "Colour",
+      "spec": "Regional spec",
+      "asking": "Your asking price (USD)",
+      "notes": "Anything we should know?",
+      "branch": "Branch",
+      "optional": "Optional"
+    },
+    "conditions": {
+      "excellent": {
+        "label": "Excellent",
+        "hint": "Like new"
+      },
+      "good": {
+        "label": "Good",
+        "hint": "Normal wear"
+      },
+      "fair": {
+        "label": "Fair",
+        "hint": "Needs some work"
+      },
+      "poor": {
+        "label": "Poor",
+        "hint": "Major issues"
+      }
+    },
+    "request": {
+      "title": "Sell or trade in your car",
+      "subtitle": "Tell us about the car. We confirm an inspection time at the branch you choose and send you a binding offer after the Doctor Check.",
+      "back": "Back",
+      "purposeTitle": "What would you like to do?",
+      "purpose": {
+        "sell": "Sell it to us",
+        "trade_in": "Trade it in"
+      },
+      "purposeHint": {
+        "sell": "We pay you once you accept our offer.",
+        "trade_in": "The value becomes a credit for a car from our showroom."
+      },
+      "carTitle": "The car",
+      "branchTitle": "Where to inspect it",
+      "branchHint": "We will call you to fix the time.",
+      "submit": "Send the request"
+    },
+    "photos": {
+      "created": "Request sent. We will contact you to book the inspection.",
+      "title": "Add photos (optional)",
+      "subtitle": "Front, back, both sides, the interior and the dashboard with the mileage help us prepare a better offer.",
+      "add": "Add photos",
+      "more": "Add more",
+      "done": "Done",
+      "skip": "Skip for now",
+      "tooBig": "{name} is larger than 10 MB."
+    }
+  },
+  "Offers": {
+    "eyebrow": "Offers",
+    "title": "This month's offers",
+    "subtitle": "Special prices on selected cars, and every promotion running now.",
+    "wordmark": "Offers",
+    "picked": "Picked by our managers",
+    "running": "Running promotions",
+    "until": "Until {date}",
+    "noneShowcase": "No featured offers right now. Check back soon.",
+    "noneRunning": "No promotions are running at the moment.",
+    "toShowroom": "Shop cars",
+    "toRent": "Rent a car",
+    "note": "Discounts are applied automatically when your deal or rental is priced; one promotion per purchase unless stated.",
+    "rule": {
+      "sale": "{value} off cars for sale",
+      "rental": "{value} off rentals",
+      "both": "{value} off purchases and rentals",
+      "cap": "up to {amount}",
+      "min": "from {amount}",
+      "days": "for {days}+ rental days",
+      "years": "model years {from}–{to}"
+    }
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "Our branches",
+    "subtitle": "Six branches in five cities, with the same services and prices.",
+    "sales": "Sales",
+    "rentals": "Rentals",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "directions": "Directions",
+    "down": "We cannot load the branches right now.",
+    "contact": {
+      "title": "Talk to us",
+      "subtitle": "Leave your number and the branch's team will call you back the same day.",
+      "name": "Your name",
+      "phone": "Mobile number",
+      "email": "Email",
+      "optional": "Optional",
+      "branch": "Branch",
+      "message": "How can we help?",
+      "submit": "Send",
+      "sent": "Thank you. The branch will call you soon."
+    }
+  },
+  "Verify": {
+    "title": "Verify a Doctor Check",
+    "subtitle": "Enter the code printed on the certificate to see the report exactly as our inspector published it.",
+    "label": "Certificate code",
+    "placeholder": "e.g. DC-7F3K-92QA",
+    "submit": "Verify",
+    "hint": "Every Doctor Check certificate carries a unique code. A matching report here means the certificate is genuine.",
+    "malformed": "That does not look like a certificate code. Check it and try again.",
+    "missing": "No report matches this code. Check the code, or ask the branch that issued the certificate.",
+    "down": "We cannot check codes right now. Please try again shortly.",
+    "genuine": "Genuine certificate · {code}",
+    "vin": "VIN (last digits)",
+    "odometer": "Odometer",
+    "score": "Score",
+    "date": "Inspected"
+  },
+  "Legal": {
+    "updated": "Last updated: November 2026.",
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms cover using the Doctor Motors website and account. Buying, renting or selling a car is also governed by the contract you sign for it.",
+      "sections": [
+        {
+          "title": "Your account",
+          "body": "You keep your password private and give true details. You are responsible for what is done with your account. We may suspend an account used for fraud or abuse."
+        },
+        {
+          "title": "Prices and availability",
+          "body": "Prices and availability on the site are shown in good faith and may change until a reservation, booking or contract confirms them. A car is held for you only after its deposit is paid."
+        },
+        {
+          "title": "Reservations",
+          "body": "A reservation deposit is refundable and is deducted from the price if you buy. If it is not paid in time the reservation lapses and the car returns to the showroom."
+        },
+        {
+          "title": "Rentals",
+          "body": "You need a valid driving license checked by a branch. Cancellation is free until 24 hours before pickup; later, one rental day is kept. Extra kilometres, late return, fuel and damage are charged as shown in the rental contract."
+        },
+        {
+          "title": "Selling us your car",
+          "body": "Estimates on the site are indicative. Only the written offer made after a Doctor Check binds us, for the period it states. You confirm you own the car or may sell it."
+        },
+        {
+          "title": "Payments",
+          "body": "Online payments are processed by our payment provider; we never see or store your card details. Refunds go back to the original payment method."
+        },
+        {
+          "title": "Contact",
+          "body": "Questions about these terms can be sent through the contact form on the branches page or asked at any branch."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy",
+      "intro": "We collect only what we need to sell, rent and buy cars with you, and we never sell your data.",
+      "sections": [
+        {
+          "title": "What we keep",
+          "body": "Your name, contact details and preferred language; your identity and driving-license details and documents when you rent or sign a contract; your bookings, deals, invoices and payments; and a record of sign-ins for security."
+        },
+        {
+          "title": "Why",
+          "body": "To run your purchases, rentals and sell requests, to meet legal and accounting duties, to keep accounts secure, and to send you updates you can switch off in your profile."
+        },
+        {
+          "title": "Who sees it",
+          "body": "Only our staff who serve you, our payment provider for payments, and authorities when the law requires it. Staff never see your password or security codes."
+        },
+        {
+          "title": "Your documents",
+          "body": "License and ID files are stored privately and opened only by you and the staff handling your request. You can delete them from your profile."
+        },
+        {
+          "title": "Cookies",
+          "body": "We use only the cookies the site needs: your session (kept out of reach of scripts), your language and your light or dark theme."
+        },
+        {
+          "title": "Your rights",
+          "body": "You can see and correct your details in your profile, ask for a copy of your data, or ask us to close your account at any branch or through the contact form."
+        }
+      ]
+    }
+  },
+  "Staff": {
+    "brand": "Doctor Motors",
+    "workspace": "Staff workspace",
+    "allBranches": "All branches",
+    "roles": {
+      "system_admin": "System admin",
+      "sales_manager": "Sales manager",
+      "rental_manager": "Rental manager",
+      "accountant": "Accountant",
+      "sales_agent": "Sales agent",
+      "rental_agent": "Rental agent",
+      "inspector": "Inspector",
+      "customer": "Customer"
+    },
+    "nav": {
+      "label": "Workspace sections",
+      "open": "Open the menu",
+      "profile": "My profile",
+      "website": "Public website",
+      "groups": {
+        "overview": "Overview",
+        "stock": "Stock",
+        "sales": "Sales & buying",
+        "rentals": "Rentals",
+        "money": "Customers & money",
+        "company": "Company"
+      },
+      "sections": {
+        "dashboard": "Dashboard",
+        "cars": "Cars",
+        "inspections": "Doctor Check",
+        "transfers": "Transfers",
+        "leads": "Leads",
+        "drives": "Test drives",
+        "reservations": "Reservations",
+        "deals": "Deals",
+        "buying": "Buying cars",
+        "bookings": "Rental bookings",
+        "fleet": "Fleet & prices",
+        "customers": "Customers",
+        "invoices": "Invoices",
+        "payments": "Payments",
+        "finance": "Finance",
+        "promotions": "Promotions",
+        "slots": "Home-page offers",
+        "branches": "Branches",
+        "staff": "Staff accounts",
+        "audit": "Audit log",
+        "catalog": "Makes & features"
+      }
+    },
+    "kit": {
+      "close": "Close",
+      "cancel": "Cancel",
+      "all": "All",
+      "clear": "Clear filters",
+      "previous": "Previous",
+      "next": "Next",
+      "pages": "Pages",
+      "save": "Save",
+      "saveChanges": "Save changes",
+      "create": "Create",
+      "loadError": "This cannot be loaded right now. Try again in a moment.",
+      "id": "No.",
+      "branch": "Branch",
+      "customer": "Customer",
+      "car": "Car",
+      "status": "Status",
+      "created": "Created",
+      "actions": "Actions",
+      "open": "Open",
+      "notes": "Notes",
+      "reason": "Reason",
+      "amount": "Amount",
+      "date": "Date",
+      "search": "Search",
+      "none": "—",
+      "yes": "Yes",
+      "no": "No",
+      "back": "Back",
+      "total": "Total",
+      "price": "Price",
+      "phone": "Phone",
+      "email": "Email",
+      "name": "Name",
+      "when": "When",
+      "agent": "Agent",
+      "method": "Method",
+      "reference": "Reference",
+      "from": "From",
+      "to": "To",
+      "kind": "Type",
+      "value": "Value",
+      "details": "Details",
+      "history": "History",
+      "photos": "Photos",
+      "unassigned": "Not assigned",
+      "areYouSure": "Are you sure?",
+      "notAllowed": "Your role cannot open that section.",
+      "mine": "Mine only",
+      "today": "Today",
+      "empty": "Nothing here yet."
+    },
+    "status": {
+      "vehicle": {
+        "draft": "Draft",
+        "available": "Available",
+        "reserved": "Reserved",
+        "sold": "Sold",
+        "rented": "Rented",
+        "maintenance": "Maintenance",
+        "in_transit": "In transit",
+        "retired": "Retired"
+      },
+      "lead": {
+        "new": "New",
+        "contacted": "Contacted",
+        "test_drive": "Test drive",
+        "negotiating": "Negotiating",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "drive": {
+        "requested": "Requested",
+        "confirmed": "Confirmed",
+        "completed": "Done",
+        "no_show": "No-show",
+        "cancelled": "Cancelled"
+      },
+      "reservation": {
+        "pending_payment": "Awaiting deposit",
+        "active": "Active",
+        "converted": "Became a deal",
+        "expired": "Expired",
+        "cancelled": "Cancelled"
+      },
+      "deal": {
+        "draft": "Draft",
+        "pending_approval": "Needs approval",
+        "awaiting_signature": "Awaiting signature",
+        "awaiting_payment": "Awaiting payment",
+        "paid": "Paid",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "sell": {
+        "submitted": "New",
+        "appointment": "Appointment",
+        "appraised": "Appraised",
+        "offered": "Offer sent",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "expired": "Expired",
+        "purchased": "Bought",
+        "credited": "Credited",
+        "cancelled": "Cancelled"
+      },
+      "booking": {
+        "pending_payment": "Awaiting payment",
+        "confirmed": "Confirmed",
+        "active": "Out",
+        "completed": "Returned",
+        "cancelled": "Cancelled",
+        "expired": "Expired",
+        "no_show": "No-show"
+      },
+      "invoice": {
+        "issued": "Issued",
+        "partially_paid": "Partly paid",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "void": "Void",
+        "refunded": "Refunded"
+      },
+      "payment": {
+        "pending": "Pending",
+        "succeeded": "Succeeded",
+        "failed": "Failed"
+      },
+      "payable": {
+        "open": "Open",
+        "paid": "Paid",
+        "cancelled": "Cancelled"
+      },
+      "transfer": {
+        "in_transit": "In transit",
+        "completed": "Arrived",
+        "cancelled": "Cancelled"
+      },
+      "inspection": {
+        "in_progress": "In progress",
+        "completed": "Completed"
+      },
+      "account": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "invited": "Invitation sent"
+      },
+      "coupon": {
+        "active": "Active",
+        "inactive": "Off"
+      },
+      "slot": {
+        "live": "Live",
+        "hidden": "Hidden",
+        "scheduled": "Scheduled",
+        "expired": "Expired",
+        "car_unavailable": "Car unavailable",
+        "offer_not_running": "Offer not running",
+        "empty": "Empty"
+      }
+    },
+    "enums": {
+      "usage": {
+        "sale": "For sale",
+        "rental": "Rental fleet"
+      },
+      "source": {
+        "website": "Website",
+        "walk_in": "Walk-in",
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "referral": "Referral",
+        "social": "Social media"
+      },
+      "purpose": {
+        "sell": "Sell",
+        "trade_in": "Trade-in"
+      },
+      "selfCondition": {
+        "excellent": "Excellent",
+        "good": "Good",
+        "fair": "Fair",
+        "poor": "Poor"
+      },
+      "method": {
+        "online_card": "Card online",
+        "cash": "Cash",
+        "bank_transfer": "Bank transfer",
+        "pos_card": "Card machine",
+        "cheque": "Cheque"
+      },
+      "invoiceKind": {
+        "sale": "Car sale",
+        "reservation_deposit": "Reservation deposit",
+        "down_payment": "Down payment",
+        "installment": "Installment",
+        "rental": "Rental",
+        "security_deposit": "Security deposit",
+        "rental_charges": "Rental charges",
+        "other": "Other"
+      },
+      "lineKind": {
+        "vehicle": "Car",
+        "fee": "Fee",
+        "damage": "Damage",
+        "fuel": "Fuel",
+        "extra": "Extra",
+        "insurance": "Insurance",
+        "other": "Other"
+      },
+      "payableKind": {
+        "vehicle_purchase": "Car bought from a person",
+        "commission": "Agent commission"
+      },
+      "appliesTo": {
+        "sale": "Sales",
+        "rental": "Rentals",
+        "both": "Sales and rentals"
+      },
+      "discountKind": {
+        "percent": "Percent",
+        "fixed": "Fixed amount"
+      },
+      "extraKind": {
+        "per_day": "Per day",
+        "per_booking": "Per booking"
+      },
+      "paymentType": {
+        "full": "Full payment",
+        "installments": "Installments"
+      },
+      "slotKind": {
+        "vehicle": "A car",
+        "campaign": "An offer"
+      },
+      "cta": {
+        "view_car": "View the car",
+        "test_drive": "Book a test drive",
+        "rent": "Rent",
+        "offers": "See offers",
+        "sell_car": "Sell your car"
+      },
+      "result": {
+        "pass": "OK",
+        "attention": "Attention",
+        "fail": "Fail",
+        "na": "N/A"
+      },
+      "featureCategory": {
+        "safety": "Safety",
+        "comfort": "Comfort",
+        "technology": "Technology",
+        "multimedia": "Multimedia",
+        "exterior": "Exterior",
+        "interior": "Interior",
+        "performance": "Performance"
+      },
+      "accountType": {
+        "asset": "Asset",
+        "liability": "Liability",
+        "income": "Income",
+        "expense": "Expense",
+        "equity": "Equity"
+      },
+      "weekday": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday",
+        "5": "Saturday",
+        "6": "Sunday"
+      },
+      "energy": {
+        "petrol": "Petrol",
+        "diesel": "Diesel",
+        "electricity": "Electricity",
+        "lpg": "LPG",
+        "cng": "CNG"
+      }
+    },
+    "dash": {
+      "title": "Dashboard",
+      "hello": "Hello, {name}",
+      "range": "Last 30 days · {since} → {until}",
+      "denied": "Your role cannot open that section, so you were brought here.",
+      "queue": "Waiting for you",
+      "queueEmpty": "Nothing is waiting. Nice.",
+      "q": {
+        "leads": "New leads",
+        "drives": "Test drives to confirm",
+        "reservations": "Active reservations",
+        "deals": "Deals needing approval",
+        "buying": "New sell requests",
+        "pickups": "Rental pickups today",
+        "returns": "Cars out now",
+        "drafts": "Draft cars to inspect",
+        "overdue": "Overdue invoices",
+        "transfers": "Cars in transit",
+        "payables": "Payables to settle"
+      },
+      "sales": "Sales",
+      "rentals": "Rentals",
+      "money": "Money",
+      "stock": "Stock",
+      "buying": "Buying from people",
+      "s": {
+        "leads": "Leads",
+        "conversion": "Lead conversion",
+        "drives": "Test drives",
+        "dealsOpen": "Open deals",
+        "dealsPaid": "Paid deals",
+        "salesAmount": "Sales",
+        "discounts": "Discounts given",
+        "bookings": "Bookings",
+        "revenue": "Rental revenue",
+        "utilisation": "Utilisation",
+        "fleet": "Fleet size",
+        "outNow": "Out now",
+        "cancelled": "Cancelled",
+        "invoiced": "Invoiced",
+        "collected": "Collected",
+        "refunded": "Refunded",
+        "receivable": "Receivable",
+        "overdue": "Overdue",
+        "forSale": "For sale",
+        "reserved": "Reserved",
+        "draftsS": "Drafts",
+        "aging": "Aging (90+ days)",
+        "stockValue": "Stock value",
+        "maintenance": "In maintenance",
+        "requests": "Requests",
+        "offers": "Offers",
+        "accepted": "Accepted",
+        "bought": "Bought",
+        "avgPrice": "Average price"
+      },
+      "topAgents": "Top agents",
+      "noInsights": "Figures for the whole branch are for managers and accountants. Your work list is below."
+    },
+    "car": {
+      "title": "Cars",
+      "subtitle": "Every car the company holds — for sale and in the rental fleet.",
+      "add": "Add a car",
+      "addHelp": "The car starts as a draft. It is listed once its Doctor Check is complete and you move it to Available.",
+      "searchHint": "Stock no., VIN, plate, make…",
+      "empty": "No cars match these filters.",
+      "doctor": "Doctor score",
+      "edit": "Edit details",
+      "move": "Change status",
+      "moveHelp": "Reserved, sold, rented and in-transit are set by the system; here you can set draft, available, maintenance or retired.",
+      "toStatus": "New status",
+      "transfer": "Transfer to a branch",
+      "transferHelp": "The car shows as in transit until the receiving branch marks it arrived.",
+      "public": "See it in the showroom",
+      "specs": "Specifications",
+      "money": "Prices",
+      "listedAt": "Listed on",
+      "description": "Description",
+      "addPhoto": "Add a photo",
+      "photoHelp": "JPEG, PNG or WebP. The cover photo is the one shown in lists.",
+      "photo": "Photo",
+      "caption": "Caption",
+      "makeCover": "Make it the cover",
+      "cover": "Cover",
+      "upload": "Upload",
+      "deletePhoto": "Delete",
+      "deletePhotoConfirm": "Delete this photo?",
+      "noPhotos": "No photos yet.",
+      "f": {
+        "usage": "Use",
+        "branch": "Branch",
+        "make": "Make",
+        "model": "Model",
+        "vin": "VIN",
+        "vinHelp": "17 characters, from the chassis plate.",
+        "year": "Year",
+        "trim": "Trim",
+        "plate": "Plate number",
+        "body": "Body type",
+        "condition": "Condition",
+        "fuel": "Fuel",
+        "transmission": "Gearbox",
+        "drivetrain": "Drive",
+        "regional": "Regional specs",
+        "gears": "Gears",
+        "engine": "Engine (cc)",
+        "engineHelp": "Leave empty for an electric car.",
+        "cylinders": "Cylinders",
+        "horsepower": "Horsepower",
+        "torque": "Torque (Nm)",
+        "battery": "Battery (kWh)",
+        "evHelp": "Electric and plug-in cars.",
+        "range": "Electric range (km)",
+        "consumption": "Fuel use (L/100 km)",
+        "energy": "Energy use (kWh/100 km)",
+        "topSpeed": "Top speed (km/h)",
+        "acceleration": "0–100 km/h (s)",
+        "doors": "Doors",
+        "seats": "Seats",
+        "color": "Exterior colour",
+        "interiorColor": "Interior colour",
+        "interiorMaterial": "Upholstery",
+        "mileage": "Mileage (km)",
+        "owners": "Previous owners",
+        "accidents": "Accident history",
+        "paint": "Paint",
+        "warrantyUntil": "Warranty until",
+        "warrantyKm": "Warranty (km)",
+        "listPrice": "Price",
+        "floorPrice": "Lowest price",
+        "floorHelp": "Below this a manager must approve the deal.",
+        "costPrice": "Cost",
+        "source": "Where it came from",
+        "acquiredOn": "Acquired on",
+        "descriptionAr": "Description (Arabic)",
+        "descriptionEn": "Description (English)",
+        "features": "Features",
+        "serviceHistory": "Full service history",
+        "featured": "Featured",
+        "featuredHelp": "Show it first in the showroom"
+      }
+    },
+    "insp": {
+      "title": "Doctor Check",
+      "subtitle": "Cars waiting for their 91-point inspection. Open a car to start or continue its report.",
+      "report": "Report #{id}",
+      "start": "Start a Doctor Check",
+      "startHelp": "Enter the odometer reading now; the report opens with all 91 items.",
+      "none": "No reports yet.",
+      "nothing": "No car is waiting for an inspection.",
+      "score": "Score",
+      "code": "Verify code",
+      "notYet": "Not inspected",
+      "openCar": "Open the car",
+      "started": "Started",
+      "certified": "Certified",
+      "criticalFailed": "Critical items failed",
+      "progress": "{done} of {total} items checked",
+      "restOk": "Mark the rest OK",
+      "save": "Save",
+      "saved": "Saved.",
+      "failed": "Could not save. Try again.",
+      "weight": "Weight {weight}%",
+      "critical": "Critical",
+      "note": "Note",
+      "photoOf": "Photo of {item}",
+      "addPhoto": "Add a photo of {item}",
+      "complete": "Complete the report",
+      "completeHelp": "The score, grade and the public verify code are issued when you complete it. Items cannot be changed afterwards.",
+      "summaryAr": "Summary (Arabic)",
+      "summaryEn": "Summary (English)",
+      "completeButton": "Complete and score",
+      "completeNeedsAll": "{left} items still need a result."
+    },
+    "transfer": {
+      "title": "Transfers",
+      "subtitle": "Cars moving between branches. Start a transfer from the car's page.",
+      "empty": "No transfers.",
+      "arrived": "Mark arrived",
+      "cancel": "Cancel"
+    },
+    "lead": {
+      "title": "Leads",
+      "subtitle": "Website enquiries and walk-ins: follow up, assign an agent, close as won or lost.",
+      "add": "Add a lead",
+      "carNo": "Car number",
+      "carNoHelp": "Optional: the car's number in the system (from the Cars list).",
+      "empty": "No leads match these filters.",
+      "lostHelp": "Only when the lead is lost: why it did not work out.",
+      "lostReason": "Why it was lost",
+      "me": "Me",
+      "message": "Message",
+      "source": "Source",
+      "update": "Update"
+    },
+    "drive": {
+      "title": "Test drives",
+      "subtitle": "Drives booked by customers: confirm them, then record how it went.",
+      "empty": "No test drives match these filters.",
+      "feedback": "How it went",
+      "update": "Update"
+    },
+    "resv": {
+      "title": "Reservations",
+      "subtitle": "Cars held by a paid deposit. An active reservation becomes a deal, and the deposit is taken off the price.",
+      "deposit": "Deposit",
+      "empty": "No reservations match these filters.",
+      "expires": "Held until",
+      "toDeal": "Start the deal"
+    },
+    "deal": {
+      "title": "Deals",
+      "subtitle": "Every car sale from terms to handover: price, discounts, trade-in, installments, contract, payment.",
+      "new": "New deal",
+      "newHelp": "Start a deal for a customer on a car that is for sale.",
+      "customerHelp": "The customer's number (from the Customers list).",
+      "empty": "No deals match these filters.",
+      "one": "Deal #{id}",
+      "terms": "Terms",
+      "termsHelp": "Price, coupon, points, trade-in and how the customer pays. A price under the floor needs a manager's approval.",
+      "agreed": "Agreed price",
+      "floorIs": "Floor price: {floor}",
+      "coupon": "Coupon",
+      "points": "Loyalty points",
+      "payment": "Payment",
+      "down": "Down payment",
+      "months": "Months",
+      "rate": "Yearly rate %",
+      "tradeIn": "Trade-in credit number",
+      "tradeInHelp": "Optional: the credit number from an accepted trade-in offer.",
+      "tradeInAmount": "Trade-in",
+      "askApproval": "Ask for approval",
+      "approve": "Approve",
+      "reject": "Reject",
+      "contract": "Issue the contract",
+      "contractConfirm": "Issue the contract with these terms? The terms are then fixed.",
+      "contractText": "Contract",
+      "waitSign": "Waiting for the customer to sign the contract in their account.",
+      "waitPay": "Waiting for the customer's payment.",
+      "deliver": "Hand over",
+      "deliverHelp": "Tick everything handed over with the car.",
+      "handover": {
+        "keys": "Keys (all copies)",
+        "registration_papers": "Registration papers",
+        "doctor_check_report": "Doctor Check report",
+        "features_explained": "Features explained to the customer"
+      },
+      "cancel": "Cancel the deal",
+      "cancelHelp": "The car goes back on sale and any reservation is released.",
+      "cancelReason": "Cancel reason",
+      "money": "Money",
+      "list": "List price",
+      "floor": "Floor price",
+      "discounts": "Discounts",
+      "depositCredit": "Deposit already paid",
+      "final": "To pay",
+      "commission": "Agent commission",
+      "invoice": "Invoice",
+      "approvalNote": "Approval note",
+      "signed": "Signed",
+      "paid": "Paid",
+      "delivered": "Handed over"
+    },
+    "buy": {
+      "title": "Buying cars",
+      "subtitle": "Cars people want to sell us or trade in: book the inspection, appraise, send a binding offer, buy.",
+      "purpose": "Purpose",
+      "empty": "No sell requests match these filters.",
+      "km": "km",
+      "estimate": "Online estimate",
+      "asking": "Asking price",
+      "one": "Request #{id}",
+      "schedule": "Book the inspection",
+      "appraise": "Appraise",
+      "appraiseHelp": "What the inspector found and what the car is worth to us.",
+      "mileage": "Mileage",
+      "value": "Our value",
+      "findings": "Findings",
+      "offer": "Send an offer",
+      "offerHelp": "A binding offer the customer can accept or reject in their account for a few days.",
+      "send": "Send",
+      "complete": "Buy the car",
+      "completeHelp": "The car becomes a draft in stock (for inspection and photos) and the payment to the customer is recorded.",
+      "body": "Body type",
+      "drive": "Drivetrain",
+      "color": "Colour",
+      "engine": "Engine (cc)",
+      "battery": "Battery (kWh)",
+      "openCar": "Open the car",
+      "fuel": "Fuel",
+      "gearbox": "Gearbox",
+      "condition": "Condition",
+      "accidents": "Accidents",
+      "appointment": "Inspection",
+      "appraisal": "Appraisal",
+      "noAppraisal": "Not appraised yet.",
+      "offers": "Offers",
+      "noOffers": "No offers sent yet.",
+      "expires": "Valid until",
+      "offerStatus": {
+        "open": "Waiting for the customer",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "expired": "Expired",
+        "withdrawn": "Replaced"
+      },
+      "bases": "Price book",
+      "basesHelp": "Retail values by model and year. The online estimate starts from these.",
+      "basesEmpty": "No values yet: estimates use the general formula.",
+      "addBase": "Add a value",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "retail": "Retail value",
+      "updated": "Updated"
+    },
+    "book": {
+      "title": "Rental bookings",
+      "subtitle": "Book for a customer, hand the car over, take it back, cancel.",
+      "add": "New booking",
+      "addHelp": "The customer pays the rental and the security deposit from their account, or at the desk.",
+      "customerNo": "Customer number",
+      "customerHelp": "From the Customers list (add a walk-in customer there first).",
+      "pickupBranch": "Pick-up branch",
+      "returnBranch": "Return branch",
+      "pickup": "Pick-up",
+      "return": "Return",
+      "coupon": "Coupon",
+      "day": "Day",
+      "empty": "No bookings match these filters.",
+      "one": "Booking #{id}",
+      "dates": "Dates",
+      "days": "{n} days",
+      "deposit": "Deposit",
+      "checkOut": "Hand over",
+      "checkOutHelp": "Record the odometer and fuel as the car leaves.",
+      "checkIn": "Take back",
+      "checkInHelp": "Record the odometer, fuel and any damage. Extra km, fuel, late hours and damage are charged automatically.",
+      "odometer": "Odometer (km)",
+      "fuel": "Fuel (eighths)",
+      "damage": "Damage notes",
+      "damageAmount": "Damage amount",
+      "cancel": "Cancel",
+      "invoice": "Invoice"
+    },
+    "fleet": {
+      "title": "Fleet & prices",
+      "subtitle": "Daily prices for each rental car, add-ons customers can pick, and seasonal price changes.",
+      "empty": "No rental cars yet. Add a car with usage \"Rental fleet\" from Cars.",
+      "daily": "Per day",
+      "weekly": "Weekly (per day)",
+      "monthly": "Monthly (per day)",
+      "deposit": "Security deposit",
+      "km": "Free km per day",
+      "extraKm": "Extra km fee",
+      "lateHour": "Late hour fee",
+      "minDays": "Minimum days",
+      "bookable": "Customers can book it online",
+      "noRate": "No price yet — not bookable",
+      "setRate": "Set prices",
+      "editRate": "Prices",
+      "rateHelp": "Longer rentals use the weekly and monthly day prices.",
+      "extras": "Add-ons",
+      "addExtra": "Add an add-on",
+      "code": "Code",
+      "codeHelp": "Short and unique, latin letters and dashes (e.g. child-seat).",
+      "nameAr": "Name (Arabic)",
+      "nameEn": "Name (English)",
+      "maxQty": "Most per booking",
+      "insurance": "Insurance cover",
+      "seasons": "Seasons",
+      "addSeason": "Add a season",
+      "seasonHelp": "Raise or lower every rental price between two dates.",
+      "percent": "Change %",
+      "percentHelp": "20 = 20% more, -10 = 10% less.",
+      "noSeasons": "No seasons: normal prices all year.",
+      "unlimited": "Unlimited kilometres",
+      "fuelPolicy": "Fuel policy",
+      "fullToFull": "Full to full",
+      "prepaid": "Prepaid tank",
+      "tank": "Tank size (litres, or kWh for electric)",
+      "tankHelp": "Used to price missing fuel and the prepaid tank.",
+      "terms": "Driving terms",
+      "noTank": "no tank size",
+      "fuelPrices": "Fuel and electricity prices",
+      "fuelPricesHelp": "Today's price per litre (per kWh for electricity). Missing fuel at return and prepaid tanks are priced from it, plus the refuelling service fee.",
+      "energy": "Energy"
+    },
+    "cust": {
+      "title": "Customers",
+      "subtitle": "Search customers, open their profile, add a walk-in.",
+      "add": "Add a walk-in customer",
+      "addHelp": "They get an email to set their own password.",
+      "search": "Name, email or phone",
+      "empty": "No customers found.",
+      "one": "Customer #{id}",
+      "city": "City",
+      "license": "Licence",
+      "verified": "Verified",
+      "toVerify": "To verify",
+      "noLicense": "No licence",
+      "notVerified": "Not verified",
+      "joined": "Joined",
+      "verify": "Verify the licence",
+      "verifyConfirm": "You checked the original licence and it matches?",
+      "points": "Adjust points",
+      "pointsHelp": "Add or remove loyalty points (use a minus for removing).",
+      "pointsN": "Points",
+      "lang": "Language",
+      "address": "Address",
+      "nationalId": "National ID",
+      "birth": "Date of birth",
+      "licenseNo": "Licence number",
+      "licenseExpiry": "Licence expiry",
+      "active": "Account active",
+      "documents": "Identity documents",
+      "doc": {
+        "national_id": "National ID",
+        "driving_license": "Driving licence",
+        "passport": "Passport"
+      },
+      "download": "Open",
+      "noDocs": "No documents uploaded.",
+      "loyalty": "Loyalty",
+      "balance": "{n} points",
+      "noPoints": "No points movements yet."
+    },
+    "inv": {
+      "title": "Invoices",
+      "subtitle": "Every invoice: sales, deposits, rentals, installments, and manual ones.",
+      "add": "Manual invoice",
+      "addHelp": "One line; for anything the system does not invoice by itself.",
+      "description": "Description",
+      "qty": "Quantity",
+      "due": "Due date",
+      "search": "Invoice number",
+      "empty": "No invoices match these filters.",
+      "number": "Invoice",
+      "dueOn": "due {date}",
+      "balance": "Balance",
+      "record": "Record a payment",
+      "recordHelp": "Money received at the branch (cash, transfer, card machine or cheque).",
+      "void": "Void",
+      "voidHelp": "Only an invoice with no payments can be voided.",
+      "issued": "Issued",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "source": "For",
+      "voided": "Voided",
+      "lines": "Lines"
+    },
+    "pay": {
+      "title": "Payments",
+      "subtitle": "Every payment received, with its receipt and refunds.",
+      "empty": "No payments.",
+      "refund": "Refund",
+      "refundHelp": "Card payments go back to the card; other methods are paid back at the branch."
+    },
+    "fin": {
+      "title": "Finance",
+      "subtitle": "Money we owe, installment plans, the day's cash and the trial balance.",
+      "payables": "To pay",
+      "noPayables": "Nothing to pay.",
+      "payee": "Payee",
+      "pay": "Mark as paid",
+      "cash": "Day's cash",
+      "noCash": "No money moved on {day}.",
+      "online": "Online",
+      "received": "Received",
+      "net": "Net",
+      "netDay": "Net for the day: {amount}",
+      "plans": "Installment plans",
+      "noPlans": "No installment plans.",
+      "financed": "Financed",
+      "monthly": "{amount} × {months} months",
+      "progress": "Paid",
+      "planStatus": {
+        "active": "Running",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "trial": "Trial balance",
+      "until": "Up to",
+      "code": "Code",
+      "account": "Account",
+      "debit": "Debit",
+      "credit": "Credit",
+      "balance": "Balance",
+      "totals": "Debit {debit} · Credit {credit}"
+    },
+    "promo": {
+      "title": "Promotions",
+      "subtitle": "Automatic campaigns and coupon codes for sales and rentals.",
+      "campaigns": "Campaigns",
+      "addCampaign": "New campaign",
+      "campaignHelp": "A campaign applies by itself to every car matching its rule while it runs.",
+      "noCampaigns": "No campaigns.",
+      "rules": "Rules",
+      "addRule": "Add a rule",
+      "removeRule": "Remove",
+      "appliesTo": "For",
+      "maxDiscount": "Most discount",
+      "minAmount": "Minimum amount",
+      "minDays": "Minimum rental days",
+      "fromDays": "from {n} days",
+      "upTo": "up to {amount}",
+      "descAr": "Description (Arabic)",
+      "descEn": "Description (English)",
+      "active": "Active",
+      "stackable": "Can add to other campaigns",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "coupons": "Coupons",
+      "addCoupon": "New coupon",
+      "batch": "Many codes",
+      "batchHelp": "Creates single-use codes at once, e.g. for a partner or an event.",
+      "count": "How many",
+      "prefix": "Prefix",
+      "code": "Code",
+      "codeHelp": "Leave empty for a random code.",
+      "maxUses": "Uses allowed",
+      "perCustomer": "Uses per customer",
+      "stacks": "Works together with campaigns",
+      "noCoupons": "No coupons."
+    },
+    "slot": {
+      "title": "Home-page offers",
+      "subtitle": "The six offer cards on the home page: what each shows, its words, picture, dates and order.",
+      "noImage": "Car photo is used",
+      "empty": "Empty card",
+      "was": "was {amount}",
+      "edit": "Edit",
+      "fill": "Fill this card",
+      "editN": "Card {n}",
+      "editHelp": "Pick a car or a campaign, then the words. Empty words use the car's name.",
+      "carHelp": "For a car card.",
+      "campaign": "Campaign",
+      "campaignHelp": "For an offer card.",
+      "cta": "Button",
+      "headlineAr": "Headline (Arabic)",
+      "headlineEn": "Headline (English)",
+      "subtitleAr": "Subtitle (Arabic)",
+      "subtitleEn": "Subtitle (English)",
+      "badgeAr": "Badge (Arabic)",
+      "badgeEn": "Badge (English)",
+      "visible": "Show on the home page",
+      "image": "Picture",
+      "imageHelp": "Optional: a wide picture (16:9) instead of the car's cover photo.",
+      "hide": "Hide",
+      "show": "Show",
+      "clear": "Empty it",
+      "earlier": "Move earlier"
+    },
+    "branch": {
+      "title": "Branches",
+      "subtitle": "Branch details, services, opening hours and holidays.",
+      "add": "New branch",
+      "edit": "Edit",
+      "codeHelp": "Short latin name, cannot change later (e.g. latakia).",
+      "cityAr": "City (Arabic)",
+      "cityEn": "City (English)",
+      "address": "Address",
+      "addressAr": "Address (Arabic)",
+      "addressEn": "Address (English)",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "sales": "Sales",
+      "rentals": "Rentals",
+      "active": "Open",
+      "services": "Services",
+      "hours": "Opening hours",
+      "hoursHelp": "Leave a day empty when the branch is closed.",
+      "opens": "opens",
+      "closes": "closes",
+      "closed": "Closed",
+      "holidays": "Holidays",
+      "addHoliday": "Add a holiday",
+      "noHolidays": "No holidays coming.",
+      "remove": "Remove"
+    },
+    "acc": {
+      "title": "Staff accounts",
+      "subtitle": "Invite staff, set their role and branch, suspend or remove an account.",
+      "invite": "Invite",
+      "inviteHelp": "They get an email to set a password. Staff sign in with a second step if they turn it on.",
+      "role": "Role",
+      "branchHelp": "Empty = all branches (managers, accountant, admin).",
+      "send": "Send the invitation",
+      "you": "You",
+      "change": "Role / branch",
+      "suspend": "Suspend",
+      "suspendConfirm": "Suspend this account? They are signed out everywhere.",
+      "restore": "Restore",
+      "remove": "Remove",
+      "removeConfirm": "Remove this staff account? Their past work stays in the records."
+    },
+    "cat": {
+      "title": "Makes & features",
+      "subtitle": "The car vocabulary staff pick from when adding a car.",
+      "addMake": "New make",
+      "makes": "Makes",
+      "models": "Models",
+      "addModel": "Add a model",
+      "slug": "Short name",
+      "slugHelp": "Latin letters and dashes (e.g. land-cruiser).",
+      "country": "Country",
+      "features": "Features",
+      "addFeature": "New feature",
+      "category": "Category"
+    },
+    "audit": {
+      "title": "Audit log",
+      "subtitle": "Every change made through the system: who, when, what, and the result.",
+      "who": "Who",
+      "what": "What",
+      "result": "Result",
+      "anonymous": "Not signed in"
+    },
+    "imp": {
+      "title": "Import from a file",
+      "subtitle": "Add makes and models from a manufacturer's catalogue, or a stock list of cars, in one go from an Excel, CSV or XML file. Anything already here is left as it is, so the same file can be sent again whenever a new catalogue comes out.",
+      "what": "What does the file hold?",
+      "kinds": {
+        "models": {
+          "title": "Makes & models",
+          "body": "A manufacturer's range: make, model and body type."
+        },
+        "vehicles": {
+          "title": "Cars for stock",
+          "body": "Cars by VIN; they come in as drafts for inspection and photos, known VINs are skipped."
+        }
+      },
+      "template": "Template:",
+      "pick": "Choose a file",
+      "formats": "Excel (.xlsx), CSV or XML, up to 5 MB.",
+      "choose": "Choose file",
+      "preview": "Preview",
+      "groups": {
+        "created": "New",
+        "existing": "Already here",
+        "errors": "Errors"
+      },
+      "row": "Row {n}",
+      "confirm": "Import {count} new",
+      "nothingNew": "Nothing new in this file.",
+      "done": "{count} imported.",
+      "failed": "The file could not be read."
+    }
+  }
+}

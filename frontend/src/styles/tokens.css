@@ -1,0 +1,118 @@
+/*
+ * Doctor Motors design tokens — palette B "Graphite & Rosso" (chosen by the user, 2026-11-24).
+ * Three layers: primitives (--dm-*) → semantic (--color-*) → components read semantic names only.
+ * Light = day showroom, .dark = night showroom. Contrast measurements: frontend-notes/F0.md.
+ */
+
+@theme {
+  /* ---- primitives ---- */
+  --color-dm-graphite-950: #0e1014;
+  --color-dm-graphite-900: #12151b;
+  --color-dm-graphite-850: #181b22;
+  --color-dm-graphite-800: #20242d;
+  --color-dm-graphite-700: #2c313c;
+  --color-dm-graphite-500: #535864;
+  --color-dm-graphite-300: #9ea3ad;
+  --color-dm-graphite-100: #e9ebef;
+  --color-dm-graphite-50: #f4f5f7;
+  --color-dm-rosso-700: #9e0f28;
+  --color-dm-rosso-600: #b3122e;
+  --color-dm-rosso-500: #d01f3c;
+  --color-dm-rosso-300: #f0566e;
+  --color-dm-chrome: #c9ccd3;
+
+  /* ---- semantic (day) ---- */
+  --color-background: var(--color-dm-graphite-50);
+  --color-surface: #ffffff;
+  --color-surface-2: var(--color-dm-graphite-100);
+  --color-foreground: #0f1115;
+  --color-muted-foreground: var(--color-dm-graphite-500);
+  --color-border: #dadde3;
+  --color-border-strong: #c3c7cf;
+  --color-overlay: rgb(14 16 20 / 0.5);
+
+  --color-primary: #0f1115;
+  --color-primary-hover: var(--color-dm-graphite-800);
+  --color-on-primary: #ffffff;
+  --color-accent: var(--color-dm-rosso-600);
+  --color-accent-hover: var(--color-dm-rosso-700);
+  --color-on-accent: #ffffff;
+  --color-accent-text: var(--color-dm-rosso-700);
+  --color-ring: var(--color-dm-rosso-600);
+
+  --color-destructive: #b42318;
+  --color-on-destructive: #ffffff;
+  --color-success: #166534;
+  --color-info: #1f4e8c;
+
+  /* Glass navbar and hero scrim */
+  --color-glass: rgb(244 245 247 / 0.72);
+  --color-glass-border: rgb(15 17 21 / 0.08);
+  --color-hero-scrim: rgb(244 245 247 / 0.0);
+
+  /* Typography (next/font injects the font variables on <html>) */
+  --font-sans: var(--font-ar-text), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ar-display), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgb(14 16 20 / 0.06);
+  --shadow-md: 0 2px 4px rgb(14 16 20 / 0.04), 0 10px 28px -8px rgb(14 16 20 / 0.14);
+  --shadow-lg: 0 4px 8px rgb(14 16 20 / 0.05), 0 30px 60px -16px rgb(14 16 20 / 0.24);
+  --shadow-glow: 0 0 0 1px rgb(179 18 46 / 0.25), 0 12px 40px -10px rgb(179 18 46 / 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1); /* ≈ expo.out */
+  --ease-theme: cubic-bezier(0.45, 0, 0.55, 1); /* ≈ GSAP power2.inOut */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-theme: 1600ms;
+}
+
+@layer base {
+  /* English pages use Archivo first for headings and text. */
+  html:lang(en) {
+    --font-display: var(--font-latin), var(--font-ar-display), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-latin), var(--font-ar-text), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .dark {
+    --color-background: var(--color-dm-graphite-950);
+    --color-surface: var(--color-dm-graphite-850);
+    --color-surface-2: var(--color-dm-graphite-900);
+    --color-foreground: #f2f3f5;
+    --color-muted-foreground: var(--color-dm-graphite-300);
+    --color-border: #262a33;
+    --color-border-strong: #353a46;
+    --color-overlay: rgb(0 0 0 / 0.62);
+
+    --color-primary: #f2f3f5;
+    --color-primary-hover: #ffffff;
+    --color-on-primary: var(--color-dm-graphite-950);
+    --color-accent: var(--color-dm-rosso-600);
+    --color-accent-hover: var(--color-dm-rosso-500);
+    --color-on-accent: #ffffff;
+    --color-accent-text: var(--color-dm-rosso-300);
+    --color-ring: var(--color-dm-rosso-300);
+
+    --color-destructive: #f97066;
+    --color-on-destructive: var(--color-dm-graphite-950);
+    --color-success: #4ade80;
+    --color-info: #7fa6d9;
+
+    --color-glass: rgb(14 16 20 / 0.62);
+    --color-glass-border: rgb(255 255 255 / 0.08);
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 10px 28px -8px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 30px 60px -16px rgb(0 0 0 / 0.7);
+    --shadow-glow: 0 0 0 1px rgb(240 86 110 / 0.3), 0 12px 44px -8px rgb(208 31 60 / 0.6);
+  }
+}

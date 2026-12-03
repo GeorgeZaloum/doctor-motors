@@ -1,0 +1,4 @@
+# Development-only tools (not needed to run the system)
+-r requirements.txt
+time-machine==3.6.0  # tools/demo/seed_realistic.py moves the clock while it writes history
+ruff==0.14.10  # lint gate, same as CI

@@ -1,0 +1,8 @@
+# Lint gate (CI: `ruff check .`). Ruff's default rule set (pyflakes + pycodestyle errors), matching the
+# project's style: short names like `l` in one-line comprehensions, lambdas as small test helpers.
+line-length = 120
+extend-exclude = ["tools/architecture/check_boundaries.py", "tools/architecture/check_production.py",
+                  "tools/architecture/ops_rules.py"]  # copies of the skill's checkers - updated, never edited
+
+[lint]
+ignore = ["E741", "E731"]
