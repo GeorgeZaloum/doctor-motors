@@ -5,10 +5,11 @@ import { EmptyState, Facts, ItemCard, LoadError, PageHeader, StatusPill } from "
 import { CheckoutReturn, PayButton } from "@/components/account/payments";
 import { RecordAction } from "@/components/account/record-action";
 import { buttonVariants } from "@/components/ui/button";
+import { Pager, pageFrom } from "@/components/ui/pager";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, resolveLocale } from "@/i18n/params";
 import { serverFormat } from "@/lib/account/format";
-import { accountRead, renderedAt } from "@/lib/account/server";
+import { ACCOUNT_PAGE_SIZE, accountInvoices, accountList, renderedAt } from "@/lib/account/server";
 import { BOOKING_TONE, isPayable } from "@/lib/account/status";
 import type { components } from "@/lib/api/schema";
 import { first, type Search } from "@/lib/auth/search";
@@ -25,17 +26,21 @@ export default async function RentalsPage({ searchParams, ...props }: LocalePara
   const locale = await resolveLocale(props);
   const ar = locale === "ar";
   const t = await getTranslations({ locale, namespace: "Account.rentals" });
+  const pager = await getTranslations({ locale, namespace: "Account.pager" });
   const search = await searchParams;
 
-  const [bookings, invoices, fleet, branches] = await Promise.all([
-    accountRead<Schemas["Booking"][]>("rentals/me/bookings/"),
-    accountRead<Schemas["InvoiceSummary"][]>("billing/me/invoices/?page_size=100"),
+  const [list, fleet, branches] = await Promise.all([
+    accountList<Schemas["Booking"]>("rentals/me/bookings/", pageFrom(search)),
     getFleet(),
     getBranches(),
   ]);
-  if (!bookings) return <LoadError>{t("down")}</LoadError>;
+  if (!list) return <LoadError>{t("down")}</LoadError>;
+  const bookings = list.rows;
+  // Only the bills of the bookings on this page, in one request.
+  const invoice = await accountInvoices<Schemas["InvoiceSummary"]>(
+    bookings.flatMap((b) => [b.invoice_id, b.deposit_invoice_id, b.charges_invoice_id]),
+  );
   const f = await serverFormat(locale);
-  const invoice = new Map((invoices ?? []).map((row) => [row.id, row]));
   const carName = new Map((fleet ?? []).map((car) => [car.vehicle_id, ar ? car.title_ar : car.title_en]));
   const branchName = new Map((branches ?? []).map((b) => [b.id, ar ? b.name_ar : b.name_en]));
   const now = renderedAt();
@@ -126,6 +131,13 @@ export default async function RentalsPage({ searchParams, ...props }: LocalePara
               </ItemCard>
             );
           })}
+          <Pager
+            pagination={list.pagination}
+            search={search}
+            base="/account/rentals"
+            pageSize={ACCOUNT_PAGE_SIZE}
+            labels={{ previous: pager("previous"), next: pager("next"), page: pager("page") }}
+          />
         </div>
       ) : (
         <EmptyState

@@ -152,9 +152,23 @@ def get_for_staff(*, actor: RequestContext, invoice_id: int) -> Invoice:
     return invoice
 
 
-def customer_invoices(*, customer_user_id: int, status: str | None = None) -> QuerySet[Invoice]:
+# A bill the customer can still pay (shown under "due" in the account).
+OPEN_STATUSES = (InvoiceStatus.ISSUED, InvoiceStatus.PARTIALLY_PAID, InvoiceStatus.OVERDUE)
+
+
+def customer_invoices(*, customer_user_id: int, status: str | None = None, source_type: str | None = None,
+                      ids: list[int] | None = None, open: bool = False) -> QuerySet[Invoice]:
+    """Only the customer's own bills: an id that belongs to someone else is simply not in the answer."""
     rows = Invoice.objects.filter(customer_user_id=customer_user_id).prefetch_related("lines")
-    return rows.filter(status=status) if status else rows
+    if status:
+        rows = rows.filter(status=status)
+    if source_type:
+        rows = rows.filter(source_type=source_type)
+    if ids is not None:
+        rows = rows.filter(pk__in=ids)
+    if open:
+        rows = rows.filter(status__in=OPEN_STATUSES, balance__gt=0).order_by("due_date", "id")
+    return rows
 
 
 def staff_invoices(*, actor: RequestContext, status: str | None = None, kind: str | None = None,

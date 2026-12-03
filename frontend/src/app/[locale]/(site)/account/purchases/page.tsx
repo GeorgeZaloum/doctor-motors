@@ -5,9 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { EmptyState, Facts, ItemCard, LoadError, PageHeader, StatusPill } from "@/components/account/bits";
 import { ContractSign } from "@/components/account/contract-sign";
 import { CheckoutReturn, PayButton } from "@/components/account/payments";
+import { Pager, pageFrom } from "@/components/ui/pager";
 import { type LocaleParams, resolveLocale } from "@/i18n/params";
 import { serverFormat } from "@/lib/account/format";
-import { accountRead, carRefs } from "@/lib/account/server";
+import { ACCOUNT_PAGE_SIZE, accountInvoices, accountList, carRefs } from "@/lib/account/server";
 import { DEAL_TONE, isPayable } from "@/lib/account/status";
 import type { components } from "@/lib/api/schema";
 import { first, type Search } from "@/lib/auth/search";
@@ -27,16 +28,17 @@ export default async function PurchasesPage({ searchParams, ...props }: LocalePa
   const locale = await resolveLocale(props);
   const ar = locale === "ar";
   const t = await getTranslations({ locale, namespace: "Account.purchases" });
+  const pager = await getTranslations({ locale, namespace: "Account.pager" });
   const search = await searchParams;
 
-  const [deals, invoices] = await Promise.all([
-    accountRead<Schemas["CustomerDeal"][]>("sales/me/deals/"),
-    accountRead<Schemas["InvoiceSummary"][]>("billing/me/invoices/?page_size=100&source_type=sale_deal"),
+  const list = await accountList<Schemas["CustomerDeal"]>("sales/me/deals/", pageFrom(search));
+  if (!list) return <LoadError>{t("down")}</LoadError>;
+  const deals = list.rows;
+  const [f, cars, invoice] = await Promise.all([
+    serverFormat(locale),
+    carRefs(deals.map((d) => d.vehicle_id), ar),
+    accountInvoices<Schemas["InvoiceSummary"]>(deals.map((d) => d.invoice_id)),
   ]);
-  if (!deals) return <LoadError>{t("down")}</LoadError>;
-  const f = await serverFormat(locale);
-  const cars = await carRefs(deals.map((d) => d.vehicle_id), ar);
-  const invoice = new Map((invoices ?? []).map((row) => [row.id, row]));
 
   return (
     <div className="grid gap-8">
@@ -118,6 +120,13 @@ export default async function PurchasesPage({ searchParams, ...props }: LocalePa
               </ItemCard>
             );
           })}
+          <Pager
+            pagination={list.pagination}
+            search={search}
+            base="/account/purchases"
+            pageSize={ACCOUNT_PAGE_SIZE}
+            labels={{ previous: pager("previous"), next: pager("next"), page: pager("page") }}
+          />
         </div>
       ) : (
         <EmptyState>{t("empty")}</EmptyState>

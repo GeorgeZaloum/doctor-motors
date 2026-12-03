@@ -917,6 +917,11 @@
         "cancelled": "Cancelled"
       },
       "down": "We cannot load your requests right now."
+    },
+    "pager": {
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Pages"
     }
   },
   "Errors": {

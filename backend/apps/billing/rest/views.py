@@ -18,10 +18,11 @@ HandlesMoney = roles(Role.SYSTEM_ADMIN, Role.ACCOUNTANT)
 
 # ---- customer: the personal payment archive -------------------------------------------------------------
 class MyInvoiceListView(APIView):
-    @extend_schema(parameters=[s.InvoiceFilterSerializer], responses=s.InvoiceSummarySerializer(many=True))
+    @extend_schema(parameters=[s.MyInvoiceFilterSerializer], responses=s.InvoiceSummarySerializer(many=True))
     def get(self, request):
-        rows = invoices.customer_invoices(customer_user_id=get_context(request).user_id,
-                                          status=request.query_params.get("status") or None)
+        filters = s.MyInvoiceFilterSerializer(data=request.query_params)
+        filters.is_valid(raise_exception=True)
+        rows = invoices.customer_invoices(customer_user_id=get_context(request).user_id, **filters.validated_data)
         return paginated_response(self, request, rows, s.InvoiceSummarySerializer)
 
 

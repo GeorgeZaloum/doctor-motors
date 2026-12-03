@@ -5,10 +5,11 @@ import { EmptyState, Facts, ItemCard, LoadError, PageHeader, Section, StatusPill
 import { CheckoutReturn, PayButton } from "@/components/account/payments";
 import { RecordAction } from "@/components/account/record-action";
 import { buttonVariants } from "@/components/ui/button";
+import { Pager, pageFrom } from "@/components/ui/pager";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, resolveLocale } from "@/i18n/params";
 import { serverFormat } from "@/lib/account/format";
-import { accountRead, carRefs, renderedAt } from "@/lib/account/server";
+import { ACCOUNT_PAGE_SIZE, accountInvoices, accountList, accountRead, carRefs, renderedAt } from "@/lib/account/server";
 import { DRIVE_TONE, isPayable, RESERVATION_TONE } from "@/lib/account/status";
 import type { components } from "@/lib/api/schema";
 import { first, type Search } from "@/lib/auth/search";
@@ -26,23 +27,29 @@ export default async function BookingsPage({ searchParams, ...props }: LocalePar
   const locale = await resolveLocale(props);
   const ar = locale === "ar";
   const t = await getTranslations({ locale, namespace: "Account.bookings" });
+  const pager = await getTranslations({ locale, namespace: "Account.pager" });
+  const pagerLabels = { previous: pager("previous"), next: pager("next"), page: pager("page") };
   const search = await searchParams;
 
-  const [reservations, drives, wishlist, invoices, branches] = await Promise.all([
-    accountRead<Schemas["Reservation"][]>("sales/me/reservations/"),
-    accountRead<Schemas["TestDrive"][]>("sales/me/test-drives/"),
+  // Two lists that grow, each with its own page in the URL; the wishlist is capped at 50 by the backend.
+  const [reservationList, driveList, wishlist, branches] = await Promise.all([
+    accountList<Schemas["Reservation"]>("sales/me/reservations/", pageFrom(search, "rpage")),
+    accountList<Schemas["TestDrive"]>("sales/me/test-drives/", pageFrom(search, "dpage")),
     accountRead<Schemas["WishlistItem"][]>("sales/me/wishlist/"),
-    accountRead<Schemas["InvoiceSummary"][]>("billing/me/invoices/?page_size=100&source_type=reservation"),
     getBranches(),
   ]);
-  if (!reservations || !drives) return <LoadError>{t("down")}</LoadError>;
+  if (!reservationList || !driveList) return <LoadError>{t("down")}</LoadError>;
+  const reservations = reservationList.rows;
+  const drives = driveList.rows;
 
-  const f = await serverFormat(locale);
-  const cars = await carRefs(
-    [...reservations.map((r) => r.vehicle_id), ...drives.map((d) => d.vehicle_id), ...(wishlist ?? []).map((w) => w.vehicle_id)],
-    ar,
-  );
-  const invoice = new Map((invoices ?? []).map((row) => [row.id, row]));
+  const [f, cars, invoice] = await Promise.all([
+    serverFormat(locale),
+    carRefs(
+      [...reservations.map((r) => r.vehicle_id), ...drives.map((d) => d.vehicle_id), ...(wishlist ?? []).map((w) => w.vehicle_id)],
+      ar,
+    ),
+    accountInvoices<Schemas["InvoiceSummary"]>(reservations.map((r) => r.invoice_id)),
+  ]);
   const branchName = new Map((branches ?? []).map((b) => [b.id, ar ? b.name_ar : b.name_en]));
   const carTitle = (id: number) => t("car", { id });
   const now = renderedAt();
@@ -99,6 +106,15 @@ export default async function BookingsPage({ searchParams, ...props }: LocalePar
                 </ItemCard>
               );
             })}
+            <Pager
+              pagination={reservationList.pagination}
+              search={search}
+              base="/account/bookings"
+              param="rpage"
+              hash="reservations"
+              pageSize={ACCOUNT_PAGE_SIZE}
+              labels={pagerLabels}
+            />
           </div>
         ) : (
           <EmptyState>{t("noReservations")}</EmptyState>
@@ -143,6 +159,15 @@ export default async function BookingsPage({ searchParams, ...props }: LocalePar
             </ul>
           </details>
         ) : null}
+        <Pager
+          pagination={driveList.pagination}
+          search={search}
+          base="/account/bookings"
+          param="dpage"
+          hash="drives"
+          pageSize={ACCOUNT_PAGE_SIZE}
+          labels={pagerLabels}
+        />
       </Section>
 
       <Section title={t("wishlist")} id="wishlist">

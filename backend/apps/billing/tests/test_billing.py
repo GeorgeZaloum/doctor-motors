@@ -46,6 +46,24 @@ def test_customer_sees_only_own_invoices(customer, make_customer, branch):
                              format="json").status_code == 404
 
 
+def test_my_invoices_by_ids_and_open_never_cross_customers(customer, make_customer, branch):
+    mine = sale_invoice(customer, branch)
+    other = make_customer("other@dm.test")
+    theirs = sale_invoice(other, branch, key="deal-2")
+    found = data(customer.client.get(f"/api/v1/billing/me/invoices/?ids={mine.id},{theirs.id}"))
+    assert [row["id"] for row in found] == [mine.id]  # someone else's id is simply not in the answer
+    assert [row["id"] for row in data(customer.client.get("/api/v1/billing/me/invoices/?open=true"))] == [mine.id]
+    assert customer.client.get("/api/v1/billing/me/invoices/?ids=1,x").status_code == 400
+    assert customer.client.get("/api/v1/billing/me/invoices/?ids=" + ",".join(["1"] * 101)).status_code == 400
+
+
+def test_my_lists_are_paginated(customer, branch):
+    for number in range(3):
+        sale_invoice(customer, branch, key=f"deal-{number}")
+    body = customer.client.get("/api/v1/billing/me/invoices/?page_size=2&page=2").json()
+    assert len(body["data"]) == 1 and body["pagination"] == {**body["pagination"], "count": 3, "page": 2, "pages": 2}
+
+
 def test_online_payment_end_to_end(customer, branch, run_on_commit, settings):
     invoice = sale_invoice(customer, branch)
     payment = data(customer.client.post(f"/api/v1/billing/me/invoices/{invoice.id}/checkout/",

@@ -7,7 +7,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, resolveLocale } from "@/i18n/params";
 import { serverFormat } from "@/lib/account/format";
-import { accountRead, renderedAt } from "@/lib/account/server";
+import { ACCOUNT_PAGE_SIZE, accountList, accountRead, renderedAt } from "@/lib/account/server";
+import { Pager, pageFrom } from "@/components/ui/pager";
+import type { Search } from "@/lib/auth/search";
 import { SELL_TONE } from "@/lib/account/status";
 import type { components } from "@/lib/api/schema";
 import { getBranches, getMakes, getModels } from "@/lib/public-api";
@@ -20,18 +22,21 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 }
 
 /** Cars the customer offered us (sell or trade-in): status, estimate, appointment, offers to answer. */
-export default async function SellRequestsPage(props: LocaleParams) {
+export default async function SellRequestsPage({ searchParams, ...props }: LocaleParams & { searchParams: Search }) {
   const locale = await resolveLocale(props);
   const ar = locale === "ar";
   const t = await getTranslations({ locale, namespace: "Account.sell" });
+  const pager = await getTranslations({ locale, namespace: "Account.pager" });
+  const search = await searchParams;
 
-  const [requests, credits, makes, branches] = await Promise.all([
-    accountRead<Schemas["SellRequest"][]>("acquisitions/me/requests/"),
+  const [list, credits, makes, branches] = await Promise.all([
+    accountList<Schemas["SellRequest"]>("acquisitions/me/requests/", pageFrom(search)),
     accountRead<Schemas["Credit"][]>("acquisitions/me/trade-in-credits/"),
     getMakes(),
     getBranches(),
   ]);
-  if (!requests) return <LoadError>{t("down")}</LoadError>;
+  if (!list) return <LoadError>{t("down")}</LoadError>;
+  const requests = list.rows;
   const f = await serverFormat(locale);
   const now = renderedAt();
   const makeName = new Map((makes ?? []).map((m) => [m.id, ar ? m.name_ar : m.name_en]));
@@ -102,6 +107,13 @@ export default async function SellRequestsPage(props: LocaleParams) {
               </ItemCard>
             );
           })}
+          <Pager
+            pagination={list.pagination}
+            search={search}
+            base="/account/sell"
+            pageSize={ACCOUNT_PAGE_SIZE}
+            labels={{ previous: pager("previous"), next: pager("next"), page: pager("page") }}
+          />
         </div>
       ) : (
         <EmptyState

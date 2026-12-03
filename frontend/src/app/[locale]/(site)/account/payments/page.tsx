@@ -3,9 +3,10 @@ import { getTranslations } from "next-intl/server";
 
 import { EmptyState, Facts, LoadError, PageHeader, Section, StatusPill } from "@/components/account/bits";
 import { CheckoutReturn, PayButton } from "@/components/account/payments";
+import { Pager, pageFrom } from "@/components/ui/pager";
 import { type LocaleParams, resolveLocale } from "@/i18n/params";
 import { serverFormat } from "@/lib/account/format";
-import { accountRead } from "@/lib/account/server";
+import { ACCOUNT_PAGE_SIZE, accountList, accountRead } from "@/lib/account/server";
 import { INVOICE_TONE, isPayable } from "@/lib/account/status";
 import type { components } from "@/lib/api/schema";
 import { first, type Search } from "@/lib/auth/search";
@@ -24,15 +25,23 @@ export default async function PaymentsPage({ searchParams, ...props }: LocalePar
   const search = await searchParams;
   const paymentId = Number(first(search.payment, 12)) || null;
 
-  const [invoices, plans, payments] = await Promise.all([
-    accountRead<Invoice[]>("billing/me/invoices/?page_size=100"),
+  const pager = await getTranslations({ locale, namespace: "Account.pager" });
+  const labels = { previous: pager("previous"), next: pager("next"), page: pager("page") };
+  const paged = { search, base: "/account/payments", pageSize: ACCOUNT_PAGE_SIZE, labels };
+
+  // Three lists, each paged on its own: bills still to pay (soonest first), every bill, and the receipts.
+  const [dueList, history, plans, receipts] = await Promise.all([
+    accountList<Invoice>("billing/me/invoices/?open=true", pageFrom(search, "due")),
+    accountList<Invoice>("billing/me/invoices/", pageFrom(search, "bills")),
     accountRead<Schemas["Plan"][]>("billing/me/installment-plans/"),
-    accountRead<Schemas["Payment"][]>("billing/me/payments/?page_size=50"),
+    accountList<Schemas["Payment"]>("billing/me/payments/", pageFrom(search, "receipts")),
   ]);
   const f = await serverFormat(locale);
 
-  if (!invoices) return <LoadError>{t("down")}</LoadError>;
-  const due = invoices.filter(isPayable);
+  if (!dueList || !history) return <LoadError>{t("down")}</LoadError>;
+  const due = dueList.rows.filter(isPayable);
+  const invoices = history.rows;
+  const payments = receipts?.rows;
 
   return (
     <div className="grid gap-10">
@@ -60,6 +69,7 @@ export default async function PaymentsPage({ searchParams, ...props }: LocalePar
                 <PayButton invoiceId={invoice.id} returnTo="/account/payments" label={t("pay")} />
               </li>
             ))}
+            <Pager pagination={dueList.pagination} param="due" hash="due" {...paged} />
           </ul>
         ) : (
           <EmptyState>{t("nothingDue")}</EmptyState>
@@ -131,6 +141,7 @@ export default async function PaymentsPage({ searchParams, ...props }: LocalePar
                 ))}
               </tbody>
             </table>
+            <Pager pagination={history.pagination} param="bills" hash="history" className="px-4 pb-4" {...paged} />
           </div>
         ) : (
           <EmptyState>{t("noInvoices")}</EmptyState>
@@ -153,6 +164,7 @@ export default async function PaymentsPage({ searchParams, ...props }: LocalePar
                 </span>
               </li>
             ))}
+            <Pager pagination={receipts?.pagination ?? null} param="receipts" hash="receipts" {...paged} />
           </ul>
         </Section>
       ) : null}

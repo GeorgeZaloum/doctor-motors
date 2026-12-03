@@ -3776,12 +3776,6 @@ export interface components {
          * @enum {string}
          */
         ItemResultResultEnum: "pass" | "attention" | "fail" | "na";
-        /**
-         * @description * `vehicle` - Vehicle
-         *     * `campaign` - Campaign
-         * @enum {string}
-         */
-        Kind402Enum: "vehicle" | "campaign";
         Lead: {
             readonly id: number;
             /** Format: int64 */
@@ -4884,7 +4878,7 @@ export interface components {
         };
         Slot: {
             position: number;
-            kind: components["schemas"]["Kind402Enum"];
+            kind: components["schemas"]["SlotKindEnum"];
             /** Format: int64 */
             vehicle_id?: number | null;
             /** Format: int64 */
@@ -4906,8 +4900,14 @@ export interface components {
             /** Format: date-time */
             readonly updated_at: string;
         };
+        /**
+         * @description * `vehicle` - Vehicle
+         *     * `campaign` - Campaign
+         * @enum {string}
+         */
+        SlotKindEnum: "vehicle" | "campaign";
         SlotWriteRequest: {
-            kind: components["schemas"]["Kind402Enum"];
+            kind: components["schemas"]["SlotKindEnum"];
             vehicle_id?: number | null;
             campaign_id?: number | null;
             /** @default view_car */
@@ -6630,22 +6630,10 @@ export interface operations {
     v1_billing_me_invoices_list: {
         parameters: {
             query?: {
-                branch_id?: number;
-                customer_user_id?: number;
-                /**
-                 * @description * `sale` - Sale
-                 *     * `reservation_deposit` - Reservation Deposit
-                 *     * `down_payment` - Down Payment
-                 *     * `installment` - Installment
-                 *     * `rental` - Rental
-                 *     * `security_deposit` - Security Deposit
-                 *     * `rental_charges` - Rental Charges
-                 *     * `other` - Other
-                 */
-                kind?: "sale" | "reservation_deposit" | "down_payment" | "installment" | "rental" | "security_deposit" | "rental_charges" | "other";
-                search?: string;
-                since?: string;
-                source_id?: number;
+                /** @description Comma-separated invoice ids, at most 100. */
+                ids?: string;
+                /** @description Only bills with something left to pay, soonest due first. */
+                open?: boolean;
                 source_type?: string;
                 /**
                  * @description * `issued` - Issued
@@ -6656,7 +6644,6 @@ export interface operations {
                  *     * `refunded` - Refunded
                  */
                 status?: "issued" | "partially_paid" | "paid" | "overdue" | "void" | "refunded";
-                until?: string;
             };
             header?: never;
             path?: never;

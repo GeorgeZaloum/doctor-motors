@@ -23,7 +23,7 @@ services:
   release:                     # one-off step: docker compose run --rm release
     build: ./backend
     env_file: backend/.env
-    environment: {DB_HOST: db}
+    environment: {DB_HOST: db, REDIS_URL: "redis://redis:6379/0"}
     command: sh -c "python manage.py migrate --no-input && python manage.py createcachetable"
     depends_on:
       db: {condition: service_healthy}
@@ -32,18 +32,19 @@ services:
   web:                         # the API (gunicorn); scale with: docker compose up -d --scale web=3
     build: ./backend
     env_file: backend/.env
-    environment: {DB_HOST: db}
+    environment: {DB_HOST: db, REDIS_URL: "redis://redis:6379/0"}
     volumes:
       - media:/app/media
       - private_media:/app/private_media
     depends_on:
       db: {condition: service_healthy}
+      redis: {condition: service_healthy}
     restart: unless-stopped
 
   jobs:                        # periodic jobs (outbox, notifications, expiries) - exactly one instance
     build: ./backend
     env_file: backend/.env
-    environment: {DB_HOST: db}
+    environment: {DB_HOST: db, REDIS_URL: "redis://redis:6379/0"}
     command: python -m config.scheduler
     volumes:
       - media:/app/media
@@ -51,6 +52,16 @@ services:
     healthcheck: {disable: true}
     depends_on:
       db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  redis:                       # shared cache + rate-limit counters for every web container
+    image: redis:7-alpine
+    command: redis-server --save "" --appendonly no --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
     restart: unless-stopped
 
   proxy:                       # serves car photos itself and passes everything else to `web`

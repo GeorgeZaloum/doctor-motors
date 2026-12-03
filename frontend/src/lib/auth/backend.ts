@@ -5,6 +5,7 @@
 import { headers } from "next/headers";
 
 import { BACKEND_URL } from "@/lib/api/client";
+import type { Pagination } from "@/lib/api/envelope";
 
 export interface BackendError {
   code: string;
@@ -12,7 +13,10 @@ export interface BackendError {
   details?: unknown;
 }
 
-export type BackendResult<T> = { ok: true; status: number; data: T } | { ok: false; status: number; error: BackendError };
+/** `pagination` is set on list answers (backend/shared/pagination.py), null otherwise. */
+export type BackendResult<T> =
+  | { ok: true; status: number; data: T; pagination?: Pagination | null }
+  | { ok: false; status: number; error: BackendError };
 
 /**
  * Who is calling, for the backend's brute-force limits (backend/shared/throttling.py). Every browser
@@ -70,10 +74,10 @@ export async function backendSend<T>(
 
 export async function readEnvelope<T>(response: Response): Promise<BackendResult<T>> {
   const payload = (await response.json().catch(() => null)) as
-    | { success?: boolean; data?: T; error?: BackendError }
+    | { success?: boolean; data?: T; error?: BackendError; pagination?: Pagination }
     | null;
   if (response.ok && payload?.success !== false) {
-    return { ok: true, status: response.status, data: (payload?.data ?? payload) as T };
+    return { ok: true, status: response.status, data: (payload?.data ?? payload) as T, pagination: payload?.pagination ?? null };
   }
   return {
     ok: false,

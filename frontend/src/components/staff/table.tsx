@@ -1,9 +1,7 @@
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
-import type { Pagination } from "@/lib/api/envelope";
-import type { SearchParams } from "@/lib/staff/server";
 import { cn } from "@/lib/utils";
 
 /** Server-rendered building blocks of the staff workspace: tables, pagination, panels, stat tiles. */
@@ -61,55 +59,8 @@ export function DataTable<T>({
   );
 }
 
-/** Previous / next links that keep the page's filters. */
-export function Pager({
-  pagination,
-  search,
-  base,
-  labels,
-}: {
-  pagination: Pagination | null;
-  search: SearchParams;
-  base: string;
-  labels: { previous: string; next: string; page: string };
-}) {
-  if (!pagination || pagination.pages <= 1) return null;
-  const href = (page: number) => {
-    const query = new URLSearchParams();
-    for (const [key, value] of Object.entries(search)) {
-      const one = Array.isArray(value) ? value[0] : value;
-      if (one && key !== "page") query.set(key, one);
-    }
-    if (page > 1) query.set("page", String(page));
-    const text = query.toString();
-    return `${base}${text ? `?${text}` : ""}`;
-  };
-  const { page, pages } = pagination;
-  const link = "inline-flex h-9 items-center gap-1 rounded-md border border-border-strong bg-surface px-3 text-sm hover:bg-surface-2";
-  return (
-    <nav aria-label={labels.page} className="flex items-center justify-between gap-3 text-sm">
-      <span className="text-muted-foreground" dir="ltr">
-        {page} / {pages} · {pagination.count}
-      </span>
-      <span className="flex gap-2">
-        {page > 1 ? (
-          <Link href={href(page - 1)} className={link} rel="prev">
-            <ChevronRight className="size-4 ltr:hidden" aria-hidden />
-            <ChevronLeft className="size-4 rtl:hidden" aria-hidden />
-            {labels.previous}
-          </Link>
-        ) : null}
-        {page < pages ? (
-          <Link href={href(page + 1)} className={link} rel="next">
-            {labels.next}
-            <ChevronLeft className="size-4 ltr:hidden" aria-hidden />
-            <ChevronRight className="size-4 rtl:hidden" aria-hidden />
-          </Link>
-        ) : null}
-      </span>
-    </nav>
-  );
-}
+/** Numbered pages - shared with the account pages (components/ui/pager.tsx). */
+export { Pager } from "@/components/ui/pager";
 
 export function Panel({ title, action, children, className }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (

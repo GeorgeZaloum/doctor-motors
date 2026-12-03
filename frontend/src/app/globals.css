@@ -349,3 +349,34 @@ html[dir="rtl"] .sell-glow {
   .hero-poster { animation: none; }
   .hero-glass, .hero-glass::after { animation: none; display: none; }
 }
+
+/* ---- Hero tour chapters (components/home/hero.tsx: Captions) ------------------------------------------------- */
+/* A soft shadow on the text side instead of a panel: the copy stays legible over the car, with no box. */
+.tour-chapter {
+  --rule-origin: left;
+  background: radial-gradient(ellipse 75% 65% at 0% 55%, color-mix(in oklab, var(--color-background) 78%, transparent), transparent 70%);
+}
+.tour-chapter[data-side="right"] {
+  --rule-origin: right;
+  background: radial-gradient(ellipse 75% 65% at 100% 55%, color-mix(in oklab, var(--color-background) 78%, transparent), transparent 70%);
+}
+@media (max-width: 639px) {
+  /* Phones: the car sits low in a tall frame, so the chapter takes the empty top on a shade from above. */
+  .tour-chapter,
+  .tour-chapter[data-side="right"] {
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--color-background) 80%, transparent) 20%, transparent 55%);
+  }
+}
+@media (min-width: 640px) {
+  .tour-chapter[data-top] {
+    background: radial-gradient(ellipse 80% 55% at 70% 20%, color-mix(in oklab, var(--color-background) 72%, transparent), transparent 70%);
+  }
+}
+/* The chapter number: an engraved outline, lit from above - like a badge on a tailgate. */
+.tour-chapter-number {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--color-foreground) 55%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-foreground) 16%, transparent), transparent 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}

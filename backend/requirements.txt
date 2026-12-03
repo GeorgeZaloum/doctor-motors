@@ -14,3 +14,4 @@ openpyxl==3.1.5
 defusedxml==0.7.1
 gunicorn==27.0.1  # the production server (Linux / Docker); run.bat keeps runserver for development
 sentry-sdk==2.77.0  # error tracking, on when SENTRY_DSN is set
+redis==6.4.0  # shared cache and rate-limit counters when REDIS_URL is set

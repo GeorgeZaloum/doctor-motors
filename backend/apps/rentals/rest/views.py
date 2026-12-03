@@ -60,7 +60,8 @@ class QuoteView(APIView):
 class MyBookingListView(APIView):
     @extend_schema(responses=s.BookingSerializer(many=True))
     def get(self, request):
-        return ok(s.BookingSerializer(bookings.mine(customer_user_id=get_context(request).user_id), many=True).data)
+        return paginated_response(self, request, bookings.mine(customer_user_id=get_context(request).user_id),
+                                  s.BookingSerializer)
 
     @extend_schema(request=s.TripSerializer, responses=s.BookingSerializer)
     def post(self, request):

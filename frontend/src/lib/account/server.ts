@@ -4,6 +4,7 @@
  * its "cannot load" state instead of crashing.
  */
 import { backendGet, getSession } from "@/lib/auth/session";
+import type { Pagination } from "@/lib/api/envelope";
 import { getVehicle } from "@/lib/public-api";
 
 export async function accountRead<T>(path: string): Promise<T | null> {
@@ -11,6 +12,35 @@ export async function accountRead<T>(path: string): Promise<T | null> {
   if (!session) return null;
   const result = await backendGet<T>(`/api/v1/${path}`, session);
   return result.ok ? result.data : null;
+}
+
+/** How many rows an account list shows per page. */
+export const ACCOUNT_PAGE_SIZE = 20;
+
+export interface AccountList<T> {
+  rows: T[];
+  pagination: Pagination | null;
+}
+
+/**
+ * One page of a list the backend paginates (`?page=` from the URL, ACCOUNT_PAGE_SIZE rows). Null when it cannot
+ * be read, like accountRead.
+ */
+export async function accountList<T>(path: string, page = 1, pageSize = ACCOUNT_PAGE_SIZE): Promise<AccountList<T> | null> {
+  const session = await getSession();
+  if (!session) return null;
+  const join = path.includes("?") ? "&" : "?";
+  const result = await backendGet<T[]>(`/api/v1/${path}${join}page=${page}&page_size=${pageSize}`, session);
+  if (!result.ok) return null;
+  return { rows: Array.isArray(result.data) ? result.data : [], pagination: result.pagination ?? null };
+}
+
+/** The invoices a page of records points at - only those, in one request (billing `?ids=`). */
+export async function accountInvoices<T extends { id: number }>(ids: (number | null | undefined)[]): Promise<Map<number, T>> {
+  const wanted = [...new Set(ids.filter((id): id is number => typeof id === "number" && id > 0))].slice(0, 100);
+  if (!wanted.length) return new Map();
+  const found = await accountRead<T[]>(`billing/me/invoices/?ids=${wanted.join(",")}&page_size=100`);
+  return new Map((found ?? []).map((row) => [row.id, row]));
 }
 
 export interface CarRef {

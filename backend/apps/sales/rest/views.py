@@ -35,8 +35,8 @@ class PublicLeadView(APIView):
 class MyTestDriveListView(APIView):
     @extend_schema(responses=s.TestDriveSerializer(many=True))
     def get(self, request):
-        return ok(s.TestDriveSerializer(drives.mine(customer_user_id=get_context(request).user_id),
-                                        many=True).data)
+        return paginated_response(self, request, drives.mine(customer_user_id=get_context(request).user_id),
+                                  s.TestDriveSerializer)
 
     @extend_schema(request=s.TestDriveRequestSerializer, responses=s.TestDriveSerializer)
     def post(self, request):
@@ -56,8 +56,8 @@ class MyTestDriveCancelView(APIView):
 class MyReservationListView(APIView):
     @extend_schema(responses=s.ReservationSerializer(many=True))
     def get(self, request):
-        return ok(s.ReservationSerializer(reservations.mine(customer_user_id=get_context(request).user_id),
-                                          many=True).data)
+        return paginated_response(self, request, reservations.mine(customer_user_id=get_context(request).user_id),
+                                  s.ReservationSerializer)
 
     @extend_schema(request=s.ReserveSerializer, responses=s.ReservationSerializer)
     def post(self, request):
@@ -77,7 +77,8 @@ class MyReservationCancelView(APIView):
 class MyDealListView(APIView):
     @extend_schema(responses=s.CustomerDealSerializer(many=True))
     def get(self, request):
-        return ok(s.CustomerDealSerializer(deals.mine(customer_user_id=get_context(request).user_id), many=True).data)
+        return paginated_response(self, request, deals.mine(customer_user_id=get_context(request).user_id),
+                                  s.CustomerDealSerializer)
 
 
 class MyDealSignView(APIView):

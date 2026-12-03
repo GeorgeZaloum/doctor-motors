@@ -7,8 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { type LocaleParams, resolveLocale } from "@/i18n/params";
 import { isStaff } from "@/lib/auth/claims";
-import { accountRead, renderedAt } from "@/lib/account/server";
-import { isPayable } from "@/lib/account/status";
+import { accountList, accountRead, renderedAt } from "@/lib/account/server";
 import type { components } from "@/lib/api/schema";
 import { getMe, requireSession } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
@@ -170,21 +169,25 @@ export default async function AccountPage(props: LocaleParams) {
   );
 }
 
-/** What is open in each section right now (the overview's activity tiles). */
+/**
+ * What is open in each section right now (the overview's activity tiles). Bills to pay are counted by the
+ * backend; the other lists come newest first, and what is still open is always among the latest page.
+ */
 async function activityOf() {
   type Schemas = components["schemas"];
-  const [reservations, drives, deals, bookings, requests, invoices] = await Promise.all([
-    accountRead<Schemas["Reservation"][]>("sales/me/reservations/"),
-    accountRead<Schemas["TestDrive"][]>("sales/me/test-drives/"),
-    accountRead<Schemas["CustomerDeal"][]>("sales/me/deals/"),
-    accountRead<Schemas["Booking"][]>("rentals/me/bookings/"),
+  const latest = async <T,>(path: string) => (await accountList<T>(path, 1, 50))?.rows ?? null;
+  const [reservations, drives, deals, bookings, requests, open] = await Promise.all([
+    latest<Schemas["Reservation"]>("sales/me/reservations/"),
+    latest<Schemas["TestDrive"]>("sales/me/test-drives/"),
+    latest<Schemas["CustomerDeal"]>("sales/me/deals/"),
+    latest<Schemas["Booking"]>("rentals/me/bookings/"),
     accountRead<Schemas["SellRequest"][]>("acquisitions/me/requests/"),
-    accountRead<Schemas["InvoiceSummary"][]>("billing/me/invoices/?page_size=100"),
+    accountList<Schemas["InvoiceSummary"]>("billing/me/invoices/?open=true", 1, 1),
   ]);
   const now = renderedAt();
   const count = <T,>(rows: T[] | null, keep: (row: T) => boolean) => (rows ?? []).filter(keep).length;
   return [
-    { key: "toPay" as const, href: "/account/payments", urgent: true, count: count(invoices, isPayable) },
+    { key: "toPay" as const, href: "/account/payments", urgent: true, count: open?.pagination?.count ?? open?.rows.length ?? 0 },
     { key: "reservations" as const, href: "/account/bookings", urgent: false, count: count(reservations, (r) => ["pending_payment", "active"].includes(r.status ?? "")) },
     { key: "drives" as const, href: "/account/bookings", urgent: false, count: count(drives, (d) => ["requested", "confirmed"].includes(d.status ?? "") && new Date(d.ends_at).getTime() > now) },
     { key: "deals" as const, href: "/account/purchases", urgent: false, count: count(deals, (d) => !["delivered", "cancelled"].includes(d.status ?? "")) },

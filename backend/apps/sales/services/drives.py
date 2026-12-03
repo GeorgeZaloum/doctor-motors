@@ -42,7 +42,7 @@ def request(*, customer_user_id: int, vehicle_id: int, starts_at: datetime) -> T
 
 
 def mine(*, customer_user_id: int) -> QuerySet[TestDrive]:
-    return TestDrive.objects.filter(customer_user_id=customer_user_id).order_by("-starts_at")
+    return TestDrive.objects.filter(customer_user_id=customer_user_id).order_by("-starts_at", "-id")
 
 
 @transaction.atomic

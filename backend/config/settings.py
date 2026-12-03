@@ -240,7 +240,14 @@ TWILIO_ACCOUNT_SID = env("TWILIO_ACCOUNT_SID", "")
 TWILIO_AUTH_TOKEN = env("TWILIO_AUTH_TOKEN", "")
 TWILIO_WHATSAPP_FROM = env("TWILIO_WHATSAPP_FROM", "whatsapp:+14155238886")  # Twilio's sandbox number
 INSTALLMENT_REMINDER_DAYS = int(env("INSTALLMENT_REMINDER_DAYS", "3"))  # remind this many days before a due date
-if not DEBUG:
+# Shared cache (rate-limit counters, the home-page offers). Redis when REDIS_URL is set - in memory, one round trip
+# per counter; without it the database cache, which costs every anonymous request ~4 queries and a transaction
+# (QA load test 2026-12-03). Development keeps Django's per-process memory cache.
+REDIS_URL = env("REDIS_URL", "")
+if REDIS_URL:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL,
+                          "KEY_PREFIX": "dm", "TIMEOUT": 300}}
+elif not DEBUG:
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "app_cache"}}
 
 # Logs go to stdout (Docker / the process manager collects them); every line carries the request id.

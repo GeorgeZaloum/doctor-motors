@@ -73,6 +73,21 @@ class InvoiceFilterSerializer(serializers.Serializer):
     search = serializers.CharField(max_length=30, required=False)
 
 
+class MyInvoiceFilterSerializer(serializers.Serializer):
+    """The customer's own archive: by status, by what the bill is for, or exactly the bills a page needs (`ids`)."""
+
+    status = serializers.ChoiceField(choices=InvoiceStatus.choices, required=False)
+    source_type = serializers.CharField(max_length=20, required=False)
+    open = serializers.BooleanField(required=False, help_text="Only bills with something left to pay, soonest due first.")
+    ids = serializers.CharField(max_length=1200, required=False, help_text="Comma-separated invoice ids, at most 100.")
+
+    def validate_ids(self, value: str) -> list[int]:
+        parts = [part.strip() for part in value.split(",") if part.strip()]
+        if len(parts) > 100 or not all(part.isdigit() for part in parts):
+            raise serializers.ValidationError("Up to 100 invoice ids, separated by commas.")
+        return [int(part) for part in parts]
+
+
 class ManualLineSerializer(serializers.Serializer):
     kind = serializers.ChoiceField(choices=LineKind.choices)
     description_ar = serializers.CharField(max_length=200)

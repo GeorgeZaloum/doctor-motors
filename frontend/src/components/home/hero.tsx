@@ -27,11 +27,15 @@ const showsPicker = (p: number) => p < PHASES.tourEnd - 0.04;
 const Studio = dynamic(() => import("@/components/three/studio").then((m) => m.Studio), { ssr: false });
 const SmokeVeil = dynamic(() => import("@/components/three/smoke-veil").then((m) => m.SmokeVeil), { ssr: false });
 
-/** The camera stops of the tour that carry a caption (matching STOPS in studio.tsx). */
+/**
+ * The camera stops of the tour that carry a caption (matching STOPS in studio.tsx). `side` is the half of the
+ * screen the car leaves empty at that stop - a physical side, since the 3D scene is not mirrored in Arabic - and
+ * `top` lifts the chapter above the car where both sides are taken.
+ */
 const CAPTIONS = [
-  { at: 0.12, key: "check" },
-  { at: 0.26, key: "trade" },
-  { at: 0.41, key: "launch" },
+  { at: 0.12, key: "check", side: "right", top: false },
+  { at: 0.26, key: "trade", side: "left", top: false },
+  { at: 0.41, key: "launch", side: "right", top: true }, // side profile + burnout dust: only the sky is free
 ] as const;
 /** How far (in scroll progress) a caption stays visible either side of its stop. */
 const CAPTION_SPAN = 0.065;
@@ -92,10 +96,11 @@ export function Hero({ children }: { children: ReactNode }) {
         )}
         <div aria-hidden className="hero-glass absolute inset-0 -z-10" />
         <HeadlineLayer touring={touring}>{children}</HeadlineLayer>
-        {touring && <Captions />}
         {stage.shown && pickerShown && <PaintPicker />}
         {SOUND_ENABLED && touring && stage.shown && !swapped && <SoundToggle className="absolute bottom-6 start-5 sm:start-8" />}
         {touring && stage.mount && <SmokeVeil />}
+        {/* Above the smoke: the last chapter plays while the burnout dust rises behind it. */}
+        {touring && <Captions />}
       </section>
     </div>
   );
@@ -199,30 +204,106 @@ function HeadlineLayer({ children, touring }: { children: ReactNode; touring: bo
   );
 }
 
+/**
+ * The tour's chapters - set like a car maker's film titles, not as boxes: a thin outlined chapter number, a
+ * hairline drawn by the scroll, and a title that rises out of a mask line by line, all on a soft shadow that
+ * keeps them legible over the car without a panel. A rail at the edge shows the three chapters and where the
+ * visitor is. Everything follows the scroll (no timers), so scrolling back plays it in reverse.
+ */
 function Captions() {
   const t = useTranslations("Home.tour");
   const progress = useTour();
+  const first = CAPTIONS[0].at - CAPTION_SPAN;
+  const last = CAPTIONS[CAPTIONS.length - 1].at + CAPTION_SPAN;
+  const railShown = clamp01(Math.min((progress - first + 0.02) / 0.03, (last + 0.02 - progress) / 0.03));
   return (
     // Decorative: the sections below carry the same content as real headings for screen readers.
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-28 mx-auto max-w-7xl px-5 sm:bottom-16 sm:px-8">
-      {CAPTIONS.map(({ at, key }) => {
-        const opacity = clamp01(1 - Math.abs(progress - at) / CAPTION_SPAN);
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {CAPTIONS.map(({ at, key, side, top }, index) => {
+        const local = (progress - (at - CAPTION_SPAN)) / (2 * CAPTION_SPAN); // 0 → 1 across this chapter
+        if (local <= 0 || local >= 1) return null;
+        const step = (delay: number) => {
+          const rise = smooth(clamp01((local - delay) / 0.3));
+          const fall = smooth(clamp01((local - 0.7 - delay * 0.4) / 0.3));
+          return clamp01(rise - fall);
+        };
+        const number = step(0);
+        const rule = step(0.04);
+        const title = step(0.08);
+        const body = step(0.14);
         return (
           <div
             key={key}
-            className="absolute bottom-0 start-5 max-w-sm rounded-2xl border border-glass-border bg-glass p-5 shadow-lg backdrop-blur-xl sm:start-8"
-            style={{ opacity, transform: `translateY(${(1 - opacity) * 24}px)`, visibility: opacity === 0 ? "hidden" : undefined }}
+            data-side={side}
+            data-top={top || undefined}
+            className={cn(
+              "tour-chapter absolute inset-y-0 flex w-full items-start px-6 pt-24 sm:w-[34rem] sm:px-12 sm:pt-0 lg:px-16",
+              top ? "sm:items-start sm:pt-14" : "sm:items-center",
+            )}
+            // A physical side on purpose (the car is not mirrored in RTL), hence a style, not a logical class.
+            style={side === "right" ? { right: 0 } : { left: 0 }}
           >
-            <p className="text-xs font-semibold tracking-wide text-accent-text">{t(`${key}.eyebrow`)}</p>
-            <p className="mt-1.5 font-display text-2xl font-semibold">{t(`${key}.title`)}</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(`${key}.body`)}</p>
+            <div className="relative">
+              <span
+                className="tour-chapter-number block font-display text-[3.25rem] leading-none font-semibold tabular-nums sm:text-[7rem] 2xl:text-[8.5rem]"
+                style={{ opacity: number * 0.9, transform: `translateY(${(1 - number) * 30}px)` }}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="mt-4 flex items-center gap-4">
+                <span className="h-px w-16 origin-[var(--rule-origin)] bg-accent-text sm:w-24" style={{ transform: `scaleX(${rule})` }} />
+                <span className="text-[0.7rem] font-semibold tracking-[0.28em] text-accent-text uppercase" style={{ opacity: rule }}>
+                  {t(`${key}.eyebrow`)}
+                </span>
+              </div>
+              <p className="mt-5 overflow-hidden pb-1 font-display text-4xl leading-[1.15] font-semibold text-balance text-foreground sm:text-5xl 2xl:text-6xl">
+                <span className="block" style={{ transform: `translateY(${(1 - title) * 110}%)`, opacity: Math.min(1, title * 1.6) }}>
+                  {t(`${key}.title`)}
+                </span>
+              </p>
+              <p
+                className="mt-4 max-w-md text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+                style={{ opacity: body, transform: `translateY(${(1 - body) * 14}px)` }}
+              >
+                {t(`${key}.body`)}
+              </p>
+            </div>
           </div>
         );
       })}
+      <ol
+        className="absolute inset-x-0 bottom-8 mx-auto hidden w-fit items-center gap-4 sm:flex"
+        style={{ opacity: railShown }}
+      >
+        {CAPTIONS.map(({ at, key }, index) => {
+          const active = Math.abs(progress - at) <= CAPTION_SPAN;
+          const done = progress > at + CAPTION_SPAN;
+          const fill = clamp01((progress - (at - CAPTION_SPAN)) / (2 * CAPTION_SPAN));
+          return (
+            <li key={key} className="flex items-center gap-3">
+              <span
+                className={cn(
+                  "text-[0.7rem] tracking-[0.2em] tabular-nums transition-colors duration-500",
+                  active ? "text-foreground" : "text-muted-foreground/70",
+                )}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="relative h-px w-14 overflow-hidden bg-border-strong">
+                <span
+                  className="absolute inset-y-0 start-0 bg-accent-text"
+                  style={{ width: `${(done ? 1 : active ? fill : 0) * 100}%` }}
+                />
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
 
+const smooth = (v: number) => v * v * (3 - 2 * v);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 const PAINT_ORDER: PaintName[] = ["pearl", "rosso", "graphite", "midnight"];

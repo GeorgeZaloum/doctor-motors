@@ -9,6 +9,7 @@ Docker Desktop (WSL2), so what you test is what the server runs.
 | Service | What it runs | How many |
 |---|---|---|
 | `db` | PostgreSQL 16 (volume `pgdata`) | 1 |
+| `redis` | shared cache and rate-limit counters (nothing in it needs a backup) | 1 |
 | `release` | `migrate` + `createcachetable` - a one-off step before each new version | run on demand |
 | `web` | gunicorn, `WEB_CONCURRENCY` workers (about 2 x cores + 1) | 1 or more |
 | `jobs` | `python -m config.scheduler` - outbox, notifications, expiries, late fees | exactly 1 |
